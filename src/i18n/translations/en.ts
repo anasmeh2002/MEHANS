@@ -384,12 +384,12 @@ services: {
   },
 
   founder: {
-    eyebrow: 'THE PERSON BEHIND MEHANS',
+    eyebrow: 'MEET THE FOUNDER',
     name: 'Anas Mehdaoui',
-    role: 'Founder | AI Systems Strategist',
-    description: 'At MEHANS, I build intelligent systems that help real estate businesses respond faster, follow up with precision, and handle every opportunity more professionally — so your team can focus on what matters: closing deals.',
-    signature: 'Clearer growth. Better experiences. Zero missed opportunities.',
-    cta: 'Speak with Anas',
+    role: 'Founder & CEO | AI Systems Strategist',
+    description: 'I founded MEHANS to help real estate businesses turn disconnected tools and missed follow-ups into a clearer, more reliable sales operation. We design and implement practical AI systems that organize incoming leads, support timely communication, and keep opportunities moving — giving your team more room to focus on clients and closing deals.',
+    signature: 'Built with purpose. Designed around your business. Focused on measurable progress.',
+    cta: 'Discuss Your Business',
     imageAlt: 'Anas Mehdaoui, Founder and CEO of MEHANS',
   },
 
