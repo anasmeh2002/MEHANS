@@ -386,13 +386,13 @@ export const fr = {
 
   // Founder Section
   founder: {
-    eyebrow: 'LA PERSONNE DERRIÈRE MEHANS',
+    eyebrow: 'RENCONTREZ LE FONDATEUR',
     name: 'Anas Mehdaoui',
-    role: 'Fondateur | Stratège en systèmes IA',
-    description: "Chez MEHANS, je conçois des systèmes intelligents qui aident les entreprises immobilières à répondre plus vite, à assurer un suivi précis et à gérer chaque opportunité avec plus de professionnalisme — afin que vos équipes puissent se concentrer sur ce qui compte : conclure des transactions.",
-    signature: 'Croissance plus claire. Meilleures expériences. Moins d\'opportunités manquées.',
-    cta: 'Parler avec Anas',
-    imageAlt: 'Anas Mehdaoui, Fondateur et PDG de MEHANS',
+    role: 'Fondateur & CEO | Stratège en systèmes IA',
+    description: "J’ai fondé MEHANS pour aider les entreprises immobilières à transformer des outils dispersés et des relances oubliées en un processus commercial plus clair et plus fiable. Nous concevons et déployons des systèmes d’IA pratiques qui organisent les demandes entrantes, facilitent un suivi réactif et assurent la continuité des opportunités — afin que vos équipes puissent se concentrer davantage sur les clients et la conclusion des ventes.",
+    signature: 'Une vision claire. Des systèmes conçus pour votre activité. Des progrès concrets.',
+    cta: 'Parlons de votre activité',
+    imageAlt: 'Anas Mehdaoui, fondateur et CEO de MEHANS',
   },
 
   // Loading screen
