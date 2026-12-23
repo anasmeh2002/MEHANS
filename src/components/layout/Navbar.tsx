@@ -46,7 +46,7 @@ export function Navbar() {
             : 'bg-transparent py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between gap-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3 lg:gap-10">
 
           {/* Logo */}
           <button
@@ -123,14 +123,14 @@ export function Navbar() {
           </div>
 
           {/* Mobile: Language + Menu */}
-          <div className="lg:hidden flex items-center gap-3">
+          <div className="lg:hidden flex items-center gap-2 sm:gap-3">
             {/* Mobile Language Switcher */}
             <div className="flex items-center gap-0.5 border border-stone-800/50 px-1.5 py-1 rounded-sm">
               {languages.map((lang) => (
                 <button
                   key={lang.code}
                   onClick={() => setLanguage(lang.code)}
-                  className={`text-[9px] font-semibold tracking-[0.1em] uppercase px-2 py-1.5 transition-all duration-300 rounded-sm min-h-[36px] min-w-[36px] ${
+                  className={`text-[9px] font-semibold tracking-[0.1em] uppercase px-2 py-1.5 transition-all duration-300 rounded-sm min-h-[36px] min-w-[32px] sm:min-w-[36px] ${
                     language === lang.code
                       ? 'text-void bg-gold-500'
                       : 'text-stone-500 hover:text-stone-300'
