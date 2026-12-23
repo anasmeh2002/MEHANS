@@ -78,14 +78,7 @@ export function CTA() {
           >
             {t.cta.headline1}{' '}
             <span className="block mt-2">
-              {t.cta.headline2.includes('to') ? (
-                <>
-                  {t.cta.headline2.split('to')[0]}{' '}
-                  <span className="animate-gold-shimmer italic font-light">{t.cta.headline2.split('to')[1]?.trim()}</span>
-                </>
-              ) : (
-                <span className="animate-gold-shimmer italic font-light">{t.cta.headline2}</span>
-              )}
+              <span className="animate-gold-shimmer italic font-light">{t.cta.headline2}</span>
             </span>
           </h2>
         </AnimatedSection>

@@ -70,7 +70,7 @@ export function Process() {
 
               <div className="absolute bottom-5 left-5">
                 <div className="glass-dark px-7 py-5 border border-gold-500/15 rounded-sm">
-                  <div className="font-display text-[28px] font-medium text-gold-500 leading-none">≤ 2 Wks</div>
+                  <div className="font-display text-[28px] font-medium text-gold-500 leading-none">{t.process.deploymentValue}</div>
                   <div className="text-stone-400 text-[12px] mt-1.5">{t.process.deploymentLabel}</div>
                 </div>
               </div>
