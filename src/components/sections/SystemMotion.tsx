@@ -305,8 +305,8 @@ export function SystemMotion() {
   const camera = { duration: reduced ? 0 : scene === 0 ? 1.8 : 1.35, ease: EASE };
 
   return (
-    <section id="demo" ref={ref} className="bg-void relative overflow-hidden py-10 md:py-16 lg:py-20" aria-label={t.motion.label}>
-      <div className="relative overflow-hidden h-[290px] md:h-[420px] lg:h-[500px]" dir="ltr">
+    <section id="demo" ref={ref} className="bg-void relative overflow-hidden py-8 md:py-10 lg:py-12" aria-label={t.motion.label}>
+      <div className="relative overflow-hidden h-[270px] md:h-[360px] lg:h-[420px]" dir="ltr">
         <svg viewBox="-310 -310 620 620" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 w-full h-full overflow-visible motion-stage" aria-hidden="true">
           <defs>
             <linearGradient id="sm-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F3DE95" /><stop offset=".5" stopColor="#D4AF37" /><stop offset="1" stopColor="#A9822A" /></linearGradient>
@@ -356,7 +356,7 @@ export function SystemMotion() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10 mt-2 md:mt-6 text-center">
-        <div className="h-[52px] md:h-[72px] flex items-center justify-center">
+        <div className="h-[40px] md:h-[48px] flex items-center justify-center">
           <AnimatePresence mode="wait">
             <motion.h2
               key={`${language}-${scene}`}
@@ -364,8 +364,8 @@ export function SystemMotion() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.4, ease: OUT }}
-              className={`section-title ${scene === last ? 'italic text-gradient-gold pb-1' : ''}`}
-              style={{ fontSize: 'clamp(1.625rem, 3.4vw, 3rem)' }}
+              className="section-title"
+              style={{ fontSize: 'clamp(1.25rem, 2vw, 1.625rem)' }}
             >
               {titles[scene]}
             </motion.h2>

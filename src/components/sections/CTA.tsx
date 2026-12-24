@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Phone } from 'lucide-react';
-import { site } from '../../data/site';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 import { AnimatedSection } from '../ui/AnimatedSection';
 
@@ -16,9 +15,15 @@ const PARTICLES = Array.from({ length: 24 }, (_, i) => ({
 export function CTA() {
   const { t } = useLanguage();
 
+  const proofItems = [
+    t.cta.proof1,
+    t.cta.proof2,
+    t.cta.proof3,
+    t.cta.proof4,
+  ];
 
   return (
-    <section className="hidden md:block md:py-28 lg:py-36 bg-void relative overflow-hidden">
+    <section className="classic py-20 md:py-32 lg:py-40 bg-void relative overflow-hidden">
       {/* Premium grid */}
       <div className="absolute inset-0 grid-bg opacity-35 pointer-events-none" />
 
@@ -60,30 +65,34 @@ export function CTA() {
       <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-10 text-center">
 
         <AnimatedSection delay={0}>
-          <div className="flex items-center justify-center mb-5">
+          <div className="flex items-center justify-center gap-3 md:gap-4 mb-8 md:mb-12">
+            <div className="w-10 md:w-12 h-px bg-gradient-to-r from-transparent to-stone-800" />
             <span className="section-label">{t.labels.takeFirstStep}</span>
+            <div className="w-10 md:w-12 h-px bg-gradient-to-l from-transparent to-stone-800" />
           </div>
         </AnimatedSection>
 
         <AnimatedSection delay={0.08}>
-          <h2 className="section-title title-xl mb-6">
+          <h2 className="font-display font-medium text-stone-100 leading-[1.02] mb-6 md:mb-8"
+            style={{ fontSize: 'clamp(2.75rem, 7vw, 6rem)' }}
+          >
             {t.cta.headline1}{' '}
-            <span className="block">
-              <span className="accent">{t.cta.headline2}</span>
+            <span className="block mt-2">
+              <span className="animate-gold-shimmer italic font-light">{t.cta.headline2}</span>
             </span>
           </h2>
         </AnimatedSection>
 
         <AnimatedSection delay={0.18}>
-          <p className="text-stone-400 leading-[1.5] mb-10 max-w-lg mx-auto px-2"
-            style={{ fontSize: '1.25rem' }}
+          <p className="text-stone-500 leading-[1.85] mb-10 md:mb-12 max-w-lg mx-auto px-2"
+            style={{ fontSize: 'clamp(0.95rem, 1.4vw, 1.125rem)' }}
           >
             {t.cta.description}
           </p>
         </AnimatedSection>
 
         <AnimatedSection delay={0.26}>
-          <div className="flex flex-col xs:flex-row gap-3 md:gap-4 justify-center">
+          <div className="flex flex-col xs:flex-row gap-3 md:gap-4 justify-center mb-12 md:mb-16">
             <button
               onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
               className="btn-primary group w-full xs:w-auto"
@@ -92,13 +101,29 @@ export function CTA() {
               {t.cta.cta}
               <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform duration-300 flip-rtl" />
             </button>
-            <a href={`tel:${site.phone}`} className="btn-ghost w-full xs:w-auto justify-center min-h-[52px]">
-              <Phone size={15} aria-hidden="true" />
-              <span dir="ltr">+212 710 891 662</span>
+            <a href="mailto:hello@mehans.space" className="btn-ghost w-full xs:w-auto justify-center min-h-[52px]">
+              hello@mehans.space
             </a>
           </div>
         </AnimatedSection>
 
+        <AnimatedSection delay={0.35}>
+          <div className="pt-8 md:pt-10 border-t border-stone-800/35 flex flex-wrap items-center justify-center gap-4 md:gap-6 lg:gap-10">
+            {proofItems.map((item, i) => (
+              <motion.div
+                key={item}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4 + i * 0.08 }}
+                className="flex items-center gap-2.5"
+              >
+                <div className="w-1.5 h-1.5 rounded-full bg-gold-500/70" />
+                <span className="text-stone-500 text-[11px] tracking-wide">{item}</span>
+              </motion.div>
+            ))}
+          </div>
+        </AnimatedSection>
       </div>
     </section>
   );

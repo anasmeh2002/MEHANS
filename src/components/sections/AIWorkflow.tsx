@@ -31,7 +31,7 @@ const Step = memo(({ title, desc, icon, index, isLast }: { title: string; desc: 
             initial={{ y: 0, opacity: 0 }}
             animate={inView ? { y: ['0%', '100%'], opacity: [0, 0.9, 0.9, 0] } : {}}
             transition={{ duration: 2.2, delay: 0.6, ease: 'linear', repeat: Infinity, repeatDelay: 1.2 }}
-            className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-gold-400"
+            className="absolute top-0 -left-[3px] w-[7px] h-[7px] rounded-full bg-gold-400"
             style={{ boxShadow: '0 0 8px rgba(201,168,76,0.8)' }}
           />
         </div>
@@ -54,12 +54,12 @@ const Step = memo(({ title, desc, icon, index, isLast }: { title: string; desc: 
         initial={{ opacity: 0, x: -16 }}
         animate={inView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 0.65, delay: index * 0.04 + 0.1, ease: [0.22, 1, 0.36, 1] }}
-        className="pb-9 md:pb-14 flex-1"
+        className="pb-7 md:pb-9 flex-1"
       >
         <div className="flex items-center gap-3 mb-1">
-          <h3 className="text-[18px] font-medium text-stone-100">{title}</h3>
+          <h3 className="text-[17px] font-medium text-stone-100">{title}</h3>
         </div>
-        <p className="text-[16px] text-stone-400 leading-[1.5] max-w-md lg:max-w-[320px]">{desc}</p>
+        <p className="text-[16px] text-stone-400 leading-[1.5] max-w-md">{desc}</p>
       </motion.div>
     </div>
   );
@@ -78,17 +78,11 @@ export function AIWorkflow() {
     { id: '04', title: t.workflow.step4Title, desc: t.workflow.step4Desc },
   ];
 
-  const metrics = [
-    { v: t.workflow.metric1Value, l: t.workflow.metric1Label },
-    { v: t.workflow.metric2Value, l: t.workflow.metric2Label },
-    { v: t.workflow.metric3Value, l: t.workflow.metric3Label },
-  ];
-
   return (
     <section
       id="ai-workflow"
       ref={sectionRef}
-      className="py-36 lg:py-44 bg-stone-950 relative overflow-hidden"
+      className="py-16 lg:py-24 bg-stone-950 relative overflow-hidden"
       aria-labelledby="workflow-heading"
     >
       <div className="absolute inset-0 circuit-bg opacity-30 pointer-events-none" />
@@ -101,54 +95,26 @@ export function AIWorkflow() {
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-28 items-start">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-start">
 
           {/* Left — sticky heading */}
-          <div className="lg:sticky lg:top-32">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="section-label mb-4"
-            >
-              {t.labels.howItWorks}
-            </motion.p>
-
+          <div className="">
             <motion.h2
               id="workflow-heading"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="section-title title-lg mb-8 lg:mb-12"
+              className="section-title title-lg lg:max-w-[400px]"
             >
               {t.workflow.headline1}
-              <br />
-              <span className="text-stone-400">{t.workflow.headline2}</span>
             </motion.h2>
-
-            {/* Mini metrics */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.22 }}
-              className="hidden lg:grid grid-cols-3 gap-6 border-t border-stone-300/15 pt-8"
-            >
-              {metrics.map((m) => (
-                <div key={m.l} >
-                  <div className="font-display text-[2rem] text-stone-100 leading-none mb-2">{m.v}</div>
-                  <div className="text-[14px] text-stone-400">{m.l}</div>
-                </div>
-              ))}
-            </motion.div>
           </div>
 
           {/* Right — steps */}
           <div className="relative pt-2">
             {steps.map((step, i) => (
-              <Step key={step.id} title={step.title} desc={step.desc} icon={ICONS[i * 2]} index={i} isLast={i === steps.length - 1} />
+              <Step key={step.id} title={step.title} desc={step.desc} icon={ICONS[[0, 2, 4, 5][i]]} index={i} isLast={i === steps.length - 1} />
             ))}
           </div>
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback, memo } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 
 /* ─── Canvas particle field ─── */
@@ -130,7 +130,7 @@ export function Hero() {
   }, [onMouseMove, onMouseLeave]);
 
   return (
-    <section ref={containerRef} id="hero" className="relative min-h-[94svh] md:min-h-screen flex items-end md:items-center overflow-hidden bg-void">
+    <section ref={containerRef} id="hero" className="relative min-h-[74svh] md:min-h-[560px] lg:min-h-[660px] flex items-end md:items-center overflow-hidden bg-void">
       {/* Background image with parallax */}
       <motion.div style={{ y: imgY }} className="absolute inset-0 z-0">
         <div
@@ -161,8 +161,6 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      {/* Soft top light beam */}
-      <div className="hidden lg:block absolute top-0 left-[22%] w-px h-64 bg-gradient-to-b from-gold-500/30 to-transparent z-[2] pointer-events-none" aria-hidden="true" />
 
       {/* Ambient orbs */}
       <div className="absolute top-[28%] right-[14%] w-[520px] h-[520px] rounded-full bg-gold-500/[0.03] blur-[130px] orb-animate z-[1] pointer-events-none" />
@@ -174,31 +172,18 @@ export function Hero() {
       {/* Content */}
       <motion.div
         style={{ y: contentY }}
-        className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-40 pb-10 lg:pt-40 lg:pb-28"
+        className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-28 pb-10 lg:pt-28 lg:pb-16"
       >
         <div className="max-w-[680px]">
-
-          {/* Eyebrow */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={headlineIn ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-4 lg:mb-6"
-          >
-            <span className="section-label">
-              {t.hero.eyebrow}
-            </span>
-          </motion.div>
 
           {/* Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="section-title title-xl mb-5 lg:mb-7"
+            className="section-title title-xl text-balance mb-5 lg:mb-7"
           >
-            {t.hero.headline1}<br />
-            <span className="accent">{t.hero.headline2}</span>
+            {t.hero.headline1} {t.hero.headline2}
           </motion.h1>
 
           {/* Subheadline — condensed */}
@@ -206,8 +191,8 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="text-stone-300 leading-[1.55] mb-8 lg:mb-10 max-w-[460px]"
-            style={{ fontSize: 'clamp(1.0625rem, 1.4vw, 1.25rem)' }}
+            className="text-stone-300 leading-[1.55] mb-7 lg:mb-8 max-w-[480px]"
+            style={{ fontSize: 'clamp(1.0625rem, 1.3vw, 1.125rem)' }}
           >
             {t.hero.subheadline}
           </motion.p>
@@ -225,40 +210,8 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Stats strip */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={headlineIn ? { opacity: 1 } : {}}
-          transition={{ duration: 0.9, delay: 0.48 }}
-          className="mt-9 lg:mt-20 pt-6 lg:pt-9 border-t border-stone-300/15 grid grid-cols-3 lg:flex gap-4 lg:gap-20"
-        >
-          {[
-            { v: t.hero.stat1Value, l: t.hero.stat1Label },
-            { v: t.hero.stat2Value, l: t.hero.stat2Label },
-            { v: t.hero.stat3Value, l: t.hero.stat3Label },
-          ].map((s) => (
-            <div key={s.l} className="flex flex-col gap-2">
-              <span className="font-display text-[1.75rem] md:text-[2rem] text-stone-100 leading-none">{s.v}</span>
-              <span className="text-stone-400 text-[14px] leading-snug">{s.l}</span>
-            </div>
-          ))}
-        </motion.div>
       </motion.div>
 
-      {/* Scroll cue */}
-      <motion.button
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 3.4, duration: 0.8 }}
-        onClick={() => document.querySelector('#demo')?.scrollIntoView({ behavior: 'smooth' })}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/50"
-        aria-label={t.hero.scroll}
-      >
-        <span className="text-stone-800 text-[9px] tracking-[0.38em] uppercase group-hover:text-stone-600 transition-colors">{t.hero.scroll}</span>
-        <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}>
-          <ChevronDown size={18} className="text-stone-700 group-hover:text-gold-500/70 transition-colors duration-300" strokeWidth={1.5} />
-        </motion.div>
-      </motion.button>
     </section>
   );
 }
