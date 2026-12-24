@@ -62,7 +62,7 @@ export function LoadingScreen() {
               className="relative"
             >
               <img
-                src="https://crm.mehans.space/logo.png"
+                src="/logo.png"
                 alt="MEHANS"
                 width={96}
                 height={96}
