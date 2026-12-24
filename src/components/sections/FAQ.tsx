@@ -23,7 +23,7 @@ export function FAQ() {
       <div className="absolute inset-0 grid-bg-fine opacity-50 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid lg:grid-cols-[1fr_1.5fr] gap-18 lg:gap-28">
+        <div className="grid lg:grid-cols-[1fr_1.5fr] gap-4 lg:gap-28">
 
           {/* Left: sticky panel */}
           <div className="lg:sticky lg:top-32 self-start">
@@ -40,12 +40,12 @@ export function FAQ() {
               </h2>
             </AnimatedSection>
             <AnimatedSection delay={0.14}>
-              <p className="text-stone-500 text-[13px] leading-[1.85] mb-12">
+              <p className="text-stone-500 text-[13px] leading-[1.85] mb-4 lg:mb-12">
                 {t.faq.description}
               </p>
             </AnimatedSection>
 
-            <AnimatedSection delay={0.22}>
+            <AnimatedSection delay={0.22} className="hidden lg:block">
               <div className="border border-stone-800/45 p-8 relative overflow-hidden">
                 {/* Gold accent */}
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-gold-500/40 via-gold-500/15 to-transparent" />
@@ -68,9 +68,9 @@ export function FAQ() {
                   </a>
                   <a
                     href="tel:+212710891662"
-                    className="text-stone-600 hover:text-stone-400 text-[13px] transition-colors duration-200 no-flip"
+                    className="text-stone-600 hover:text-stone-400 text-[13px] transition-colors duration-200"
                   >
-                    +212 710 891 662
+                    <span dir="ltr">+212 710 891 662</span>
                   </a>
                 </div>
               </div>
@@ -78,13 +78,14 @@ export function FAQ() {
           </div>
 
           {/* Right: accordion */}
-          <div className="flex flex-col divide-y divide-stone-800/25">
+          <div className="flex flex-col divide-y divide-stone-700/50">
             {faqs.map((faq, i) => (
               <AnimatedSection key={i} delay={i * 0.06}>
                 <div className="group">
                   <button
+                    id={`faq-question-${i}`}
                     onClick={() => setOpen(open === i ? null : i)}
-                    className="w-full flex items-start justify-between gap-4 md:gap-8 py-7 md:py-9 text-left min-h-[56px] md:min-h-0"
+                    className="w-full flex items-start justify-between gap-4 md:gap-8 py-5 md:py-9 text-left min-h-[56px] md:min-h-0"
                     aria-expanded={open === i}
                     aria-controls={`faq-answer-${i}`}
                   >
@@ -93,7 +94,7 @@ export function FAQ() {
                     }`}>
                       {faq.question}
                     </span>
-                    <div className={`flex-shrink-0 w-10 h-10 md:w-8 md:h-8 border flex items-center justify-center transition-all duration-350 mt-0.5 ${
+                    <div className={`flex-shrink-0 w-8 h-8 md:w-8 md:h-8 border flex items-center justify-center transition-all duration-350 mt-0.5 ${
                       open === i
                         ? 'border-gold-500/40 bg-gold-500/8 rotate-45'
                         : 'border-stone-700/60 group-hover:border-stone-600'

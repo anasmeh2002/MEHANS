@@ -17,10 +17,10 @@ const Step = memo(({ id, title, desc, icon, index, isLast }: { id: string; title
   const inView = useInView(ref, { once: true, margin: '-80px 0px' });
 
   return (
-    <div ref={ref} className="relative flex gap-6 md:gap-8">
+    <div ref={ref} className="relative flex gap-4 md:gap-8">
       {/* Connector line + travelling dot */}
       {!isLast && (
-        <div className="absolute left-5 top-12 w-px" style={{ bottom: 0 }} aria-hidden="true">
+        <div className="absolute start-5 top-12 w-px" style={{ bottom: 0 }} aria-hidden="true">
           <motion.div
             initial={{ scaleY: 0, originY: 0 }}
             animate={inView ? { scaleY: 1 } : {}}
@@ -54,13 +54,13 @@ const Step = memo(({ id, title, desc, icon, index, isLast }: { id: string; title
         initial={{ opacity: 0, x: -16 }}
         animate={inView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 0.65, delay: index * 0.04 + 0.1, ease: [0.22, 1, 0.36, 1] }}
-        className="pb-12"
+        className="pb-8 md:pb-12 flex-1"
       >
         <div className="flex items-center gap-3 mb-1.5">
           <span className="text-[9px] text-stone-700 tabular-nums font-mono tracking-wider">{id}</span>
           <h3 className="text-[14px] font-semibold text-stone-200">{title}</h3>
         </div>
-        <p className="text-[13px] text-stone-500 leading-[1.75] max-w-[280px]">{desc}</p>
+        <p className="text-[13px] text-stone-500 leading-[1.75] max-w-md lg:max-w-[320px]">{desc}</p>
       </motion.div>
     </div>
   );
@@ -106,7 +106,7 @@ export function AIWorkflow() {
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid lg:grid-cols-2 gap-20 lg:gap-28 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-28 items-start">
 
           {/* Left — sticky heading */}
           <div className="lg:sticky lg:top-32">
@@ -139,7 +139,7 @@ export function AIWorkflow() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.16 }}
-              className="text-stone-500 text-[14px] leading-[1.85] max-w-sm mb-12"
+              className="text-stone-500 text-[14px] leading-[1.85] max-w-sm mb-8 lg:mb-12"
             >
               {t.workflow.description}
             </motion.p>

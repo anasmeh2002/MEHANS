@@ -28,7 +28,7 @@ export function Founder() {
       <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] rounded-full bg-gold-500/[0.025] blur-[120px] -translate-y-1/2 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
 
           {/* Portrait */}
           <motion.div
@@ -50,7 +50,7 @@ export function Founder() {
                 {/* Gold frame */}
                 <div className="relative p-[1px] rounded-2xl bg-gradient-to-br from-gold-500/40 via-gold-500/10 to-gold-500/30">
                   {/* Portrait image */}
-                  <div className="relative overflow-hidden rounded-2xl w-[320px] h-[420px] lg:w-[360px] lg:h-[470px]">
+                  <div className="relative overflow-hidden rounded-2xl w-[300px] h-[380px] lg:w-[360px] lg:h-[470px]">
                     <img
                       src="/images/founder/WhatsApp_Image_2026-07-12_at_12.32.55.jpeg"
                       alt={t.founder.imageAlt}
@@ -81,7 +81,7 @@ export function Founder() {
           </motion.div>
 
           {/* Copy */}
-          <div className="order-1 lg:order-2 text-center lg:text-left">
+          <div className="order-1 lg:order-2 text-center lg:text-start">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -109,7 +109,7 @@ export function Founder() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.14 }}
-              className="text-gold-500 font-medium text-base tracking-wide mb-10"
+              className="text-gold-500 font-medium text-base tracking-wide mb-6 lg:mb-10"
             >
               {t.founder.role}
             </motion.p>
@@ -120,7 +120,7 @@ export function Founder() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-stone-400 leading-[1.85] mb-10 max-w-md mx-auto lg:mx-0"
+              className="text-stone-400 leading-[1.75] mb-6 lg:mb-10 max-w-md mx-auto lg:mx-0"
               style={{ fontSize: 'clamp(0.95rem, 1.3vw, 1.0625rem)' }}
             >
               {t.founder.description}
@@ -132,7 +132,7 @@ export function Founder() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.28 }}
-              className="text-stone-600 italic text-sm mb-12 border-l-2 border-gold-500/30 pl-4 text-left max-w-xs mx-auto lg:mx-0"
+              className="text-stone-600 italic text-sm mb-8 lg:mb-12 border-s-2 border-gold-500/30 ps-4 text-start max-w-xs mx-auto lg:mx-0"
             >
               — {t.founder.signature}
             </motion.p>

@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, ArrowRight, CheckCircle2, User, AtSign, Building2, MessageSquare } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 import { AnimatedSection } from '../ui/AnimatedSection';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
+import { whatsappLink } from '../../data/site';
 
 export function Contact() {
   const { t } = useLanguage();
@@ -60,7 +62,7 @@ export function Contact() {
 
   } catch (error) {
     console.error(error);
-    alert("Something went wrong. Please try again.");
+    alert(t.contact.error);
   } finally {
     setLoading(false);
   }
@@ -84,7 +86,7 @@ export function Contact() {
       <div className="max-w-5xl mx-auto px-6 lg:px-10 relative z-10">
 
         {/* Header */}
-        <div className="text-center mb-12 md:mb-16">
+        <div className="text-center mb-8 md:mb-12">
           <AnimatedSection delay={0}>
             <div className="flex items-center justify-center gap-4 md:gap-5 mb-5 md:mb-7">
               <div className="w-10 md:w-14 h-px bg-gradient-to-r from-transparent to-gold-500/70" />
@@ -93,7 +95,7 @@ export function Contact() {
             </div>
           </AnimatedSection>
           <AnimatedSection delay={0.08}>
-            <h2 className="section-title mb-5 md:mb-7" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}>
+            <h2 className="section-title mb-5 md:mb-7" style={{ fontSize: 'clamp(2.1rem, 5vw, 4rem)' }}>
               {t.contact.headline1}<br />
               <span className="italic font-light text-gradient-gold">{t.contact.headline2}</span>
             </h2>
@@ -107,15 +109,27 @@ export function Contact() {
 
         {/* Trust badges */}
         <AnimatedSection delay={0.16}>
-          <div className="flex flex-wrap justify-center gap-2.5 md:gap-3 mb-12 md:mb-16">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2.5 md:gap-3 mb-8 md:mb-12">
             {TRUST_BADGES.map((badge) => (
-              <div key={badge} className="flex items-center gap-2.5 px-4 py-3 md:px-5 md:py-2.5 border border-gold-500/30 bg-gold-500/[0.07] rounded-sm min-h-[44px] md:min-h-0">
-                <CheckCircle2 size={14} className="md:hidden text-gold-500" />
+              <div key={badge} className="flex items-center gap-2 px-3 py-2.5 md:px-5 md:py-2.5 border border-gold-500/30 bg-gold-500/[0.07] rounded-sm min-h-[44px] md:min-h-0">
+                <CheckCircle2 size={16} className="md:hidden flex-shrink-0 text-gold-500" />
                 <CheckCircle2 size={12} className="hidden md:block text-gold-500" />
                 <span className="text-stone-300 text-[12px] font-medium">{badge}</span>
               </div>
             ))}
           </div>
+        </AnimatedSection>
+
+        {/* What happens after booking */}
+        <AnimatedSection delay={0.18}>
+          <ol className="grid md:grid-cols-3 gap-4 md:gap-8 mb-8 md:mb-12">
+            {[t.contact.next1, t.contact.next2, t.contact.next3].map((text, i) => (
+              <li key={text} className="flex items-start gap-3.5">
+                <span className="flex-shrink-0 w-8 h-8 rounded-full border border-gold-500/50 text-gold-500 text-sm font-semibold flex items-center justify-center">{i + 1}</span>
+                <span className="text-stone-200 text-[15px] leading-[1.55] pt-1">{text}</span>
+              </li>
+            ))}
+          </ol>
         </AnimatedSection>
 
         {/* Premium form card */}
@@ -126,12 +140,12 @@ export function Contact() {
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
 
               {/* Corner accents */}
-              <div className="absolute top-4 md:top-6 left-4 md:left-6 w-8 md:w-10 h-8 md:h-10 border-l-2 border-t-2 border-gold-500/40" />
-              <div className="absolute top-4 md:top-6 right-4 md:right-6 w-8 md:w-10 h-8 md:h-10 border-r-2 border-t-2 border-gold-500/40" />
-              <div className="absolute bottom-4 md:bottom-6 left-4 md:left-6 w-8 md:w-10 h-8 md:h-10 border-l-2 border-b-2 border-gold-500/40" />
-              <div className="absolute bottom-4 md:bottom-6 right-4 md:right-6 w-8 md:w-10 h-8 md:h-10 border-r-2 border-b-2 border-gold-500/40" />
+              <div className="hidden md:block absolute top-4 md:top-6 left-4 md:left-6 w-8 md:w-10 h-8 md:h-10 border-l-2 border-t-2 border-gold-500/40" />
+              <div className="hidden md:block absolute top-4 md:top-6 right-4 md:right-6 w-8 md:w-10 h-8 md:h-10 border-r-2 border-t-2 border-gold-500/40" />
+              <div className="hidden md:block absolute bottom-4 md:bottom-6 left-4 md:left-6 w-8 md:w-10 h-8 md:h-10 border-l-2 border-b-2 border-gold-500/40" />
+              <div className="hidden md:block absolute bottom-4 md:bottom-6 right-4 md:right-6 w-8 md:w-10 h-8 md:h-10 border-r-2 border-b-2 border-gold-500/40" />
 
-              <div className="p-6 md:p-10 lg:p-14">
+              <div className="p-5 md:p-10 lg:p-14">
                 {sent ? (
                   <motion.div
                     initial={{ opacity: 0, y: 15 }}
@@ -162,7 +176,7 @@ export function Contact() {
                     {/* Name + Email */}
                     <div className="grid sm:grid-cols-2 gap-4 md:gap-7">
                       <div className="relative">
-                        <div className="absolute left-5 top-1/2 -translate-y-1/2 z-10">
+                        <div className="absolute start-5 top-1/2 -translate-y-1/2 z-10">
                           <User size={18} className="md:hidden text-stone-500" />
                           <User size={16} className="hidden md:block text-stone-500" />
                         </div>
@@ -173,11 +187,11 @@ export function Contact() {
                           value={form.name}
                           onChange={update('name')}
                           aria-label={t.contact.formNamePlaceholder}
-                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 px-14 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
+                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-5 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
                         />
                       </div>
                       <div className="relative">
-                        <div className="absolute left-5 top-1/2 -translate-y-1/2 z-10">
+                        <div className="absolute start-5 top-1/2 -translate-y-1/2 z-10">
                           <AtSign size={18} className="md:hidden text-stone-500" />
                           <AtSign size={16} className="hidden md:block text-stone-500" />
                         </div>
@@ -188,7 +202,7 @@ export function Contact() {
                           value={form.email}
                           onChange={update('email')}
                           aria-label={t.contact.formEmailPlaceholder}
-                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 px-14 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
+                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-5 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
                         />
                       </div>
                     </div>
@@ -196,7 +210,7 @@ export function Contact() {
                     {/* Company + Phone */}
                     <div className="grid sm:grid-cols-2 gap-4 md:gap-7">
                       <div className="relative">
-                        <div className="absolute left-5 top-1/2 -translate-y-1/2 z-10">
+                        <div className="absolute start-5 top-1/2 -translate-y-1/2 z-10">
                           <Building2 size={18} className="md:hidden text-stone-500" />
                           <Building2 size={16} className="hidden md:block text-stone-500" />
                         </div>
@@ -207,11 +221,11 @@ export function Contact() {
                           value={form.company}
                           onChange={update('company')}
                           aria-label={t.contact.formCompanyPlaceholder}
-                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 px-14 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
+                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-5 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
                         />
                       </div>
                       <div className="relative">
-                        <div className="absolute left-5 top-1/2 -translate-y-1/2 z-10">
+                        <div className="absolute start-5 top-1/2 -translate-y-1/2 z-10">
                           <Phone size={18} className="md:hidden text-stone-500" />
                           <Phone size={16} className="hidden md:block text-stone-500" />
                         </div>
@@ -221,25 +235,25 @@ export function Contact() {
                           value={form.phone}
                           onChange={update('phone')}
                           aria-label={t.contact.formPhonePlaceholder}
-                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 px-14 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
+                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-5 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
                         />
                       </div>
                     </div>
 
                     {/* Message */}
                     <div className="relative">
-                      <div className="absolute left-5 top-5 z-10">
+                      <div className="absolute start-5 top-5 z-10">
                         <MessageSquare size={18} className="md:hidden text-stone-500" />
                         <MessageSquare size={16} className="hidden md:block text-stone-500" />
                       </div>
                       <textarea
-                        rows={5}
+                        rows={4}
                         required
                         placeholder={t.contact.formMessagePlaceholder}
                         value={form.message}
                         onChange={update('message')}
                         aria-label={t.contact.formMessagePlaceholder}
-                        className="w-full bg-stone-900/90 border-2 border-stone-700/70 px-14 py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 resize-none placeholder:text-stone-600"
+                        className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-5 py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 resize-none placeholder:text-stone-600"
                       />
                     </div>
 
@@ -263,7 +277,7 @@ export function Contact() {
                       ) : (
                         <>
                           {t.contact.formSubmit}
-                          <ArrowRight size={15} />
+                          <ArrowRight size={15} className="flip-rtl" />
                         </>
                       )}
                     </button>
@@ -273,18 +287,22 @@ export function Contact() {
             </div>
 
             {/* Contact info below */}
-            <div className="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
-              <a href="mailto:hello@mehans.space" className="group flex flex-col items-center gap-3 p-5 md:p-6 border border-stone-700/50 hover:border-gold-500/40 bg-stone-900/40 hover:bg-gold-500/[0.05] rounded-sm transition-all duration-300 min-h-[80px] md:min-h-0" aria-label="Email us at hello@mehans.space">
+            <div className="mt-6 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+              <a href={whatsappLink(t.whatsapp.prefill)} target="_blank" rel="noopener noreferrer" className="group flex sm:flex-col items-center gap-3 p-4 md:p-6 border border-[#25D366]/40 hover:border-[#25D366] bg-[#25D366]/[0.07] rounded-sm transition-all duration-300">
+                <WhatsAppIcon size={21} className="text-[#25D366]" />
+                <span className="text-stone-200 text-[13px] font-medium">{t.whatsapp.button}</span>
+              </a>
+              <a href="mailto:hello@mehans.space" className="group flex sm:flex-col items-center gap-3 p-4 md:p-6 border border-stone-700/50 hover:border-gold-500/40 bg-stone-900/40 hover:bg-gold-500/[0.05] rounded-sm transition-all duration-300 " aria-label="Email us at hello@mehans.space">
                 <Mail size={22} className="md:hidden text-gold-500/60 group-hover:text-gold-500 transition-colors duration-300" />
                 <Mail size={20} className="hidden md:block text-gold-500/60 group-hover:text-gold-500 transition-colors duration-300" />
                 <span className="text-stone-400 group-hover:text-gold-500 text-[13px] font-medium transition-colors duration-300">hello@mehans.space</span>
               </a>
-              <a href="tel:+212710891662" className="group flex flex-col items-center gap-3 p-5 md:p-6 border border-stone-700/50 hover:border-gold-500/40 bg-stone-900/40 hover:bg-gold-500/[0.05] rounded-sm transition-all duration-300 min-h-[80px] md:min-h-0" aria-label="Call us at +212 710 891 662">
+              <a href="tel:+212710891662" className="group flex sm:flex-col items-center gap-3 p-4 md:p-6 border border-stone-700/50 hover:border-gold-500/40 bg-stone-900/40 hover:bg-gold-500/[0.05] rounded-sm transition-all duration-300 " aria-label="Call us at +212 710 891 662">
                 <Phone size={22} className="md:hidden text-gold-500/60 group-hover:text-gold-500 transition-colors duration-300" />
                 <Phone size={20} className="hidden md:block text-gold-500/60 group-hover:text-gold-500 transition-colors duration-300" />
-                <span className="text-stone-400 group-hover:text-gold-500 text-[13px] font-medium transition-colors duration-300 no-flip">+212 710 891 662</span>
+                <span className="text-stone-400 group-hover:text-gold-500 text-[13px] font-medium transition-colors duration-300" dir="ltr">+212 710 891 662</span>
               </a>
-              <div className="flex flex-col items-center gap-3 p-5 md:p-6 border border-stone-700/50 bg-stone-900/40 rounded-sm">
+              <div className="flex sm:flex-col items-center gap-3 p-4 md:p-6 border border-stone-700/50 bg-stone-900/40 rounded-sm">
                 <MapPin size={22} className="md:hidden text-gold-500/60" />
                 <MapPin size={20} className="hidden md:block text-gold-500/60" />
                 <span className="text-stone-500 text-[13px]">{t.contact.location}</span>
