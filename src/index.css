@@ -19,7 +19,7 @@
   body {
     background-color: #0a0a0a;
     color: #f0ebe5;
-    font-family: 'Figtree', system-ui, sans-serif;
+    font-family: 'Geist', system-ui, sans-serif;
     overflow-x: hidden;
     letter-spacing: 0;
   }
@@ -30,7 +30,7 @@
   }
 
   html.rtl body {
-    font-family: 'Readex Pro', 'Figtree', system-ui, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'Geist', system-ui, sans-serif;
     letter-spacing: 0;
   }
 
@@ -39,7 +39,7 @@
   html.rtl h3,
   html.rtl h4,
   html.rtl .font-display {
-    font-family: 'Readex Pro', 'Figtree', system-ui, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'Geist', system-ui, sans-serif;
   }
 
   /* Flip animations for RTL */
@@ -150,11 +150,7 @@
     background: linear-gradient(135deg, rgba(22, 22, 22, 0.9) 0%, rgba(15, 15, 15, 0.95) 100%);
     backdrop-filter: blur(40px) saturate(180%);
     -webkit-backdrop-filter: blur(40px) saturate(180%);
-    border: 2px solid rgba(201, 168, 76, 0.2);
-    box-shadow:
-      0 0 80px rgba(201, 168, 76, 0.08),
-      0 25px 50px -12px rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(245, 240, 232, 0.12);
   }
 
   /* Gold text gradient */
@@ -167,7 +163,7 @@
 
   /* Buttons - Premium luxury with improved contrast */
   .btn-primary {
-    @apply relative inline-flex items-center justify-center gap-3 px-7 py-4 font-semibold text-[16px] overflow-hidden cursor-pointer rounded-sm;
+    @apply relative inline-flex items-center justify-center gap-2.5 px-5 py-3 min-h-[48px] font-medium text-[16px] overflow-hidden cursor-pointer rounded-sm;
     background: #D9B75E;
     color: #0d0b07;
     border: none;
@@ -178,7 +174,7 @@
   .btn-primary > * { position: relative; z-index: 1; }
 
   .btn-ghost {
-    @apply relative inline-flex items-center justify-center gap-3 px-7 py-4 font-medium text-[16px] cursor-pointer rounded-sm;
+    @apply relative inline-flex items-center justify-center gap-2.5 px-5 py-3 min-h-[48px] font-medium text-[16px] cursor-pointer rounded-sm;
     background: transparent;
     color: #a8a29e;
     border: 1px solid rgba(168, 162, 158, 0.4);
@@ -199,11 +195,11 @@
 
   /* Typography scale - improved contrast */
   .section-title {
-    font-family: 'Newsreader', Georgia, serif;
-    font-weight: 300;
-    line-height: 1.1;
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.15;
     color: #f8f4ef;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.03em;
   }
 
   .section-subtitle {
@@ -227,7 +223,7 @@
 
   /* Number label */
   .num-label {
-    font-family: 'Figtree', sans-serif;
+    font-family: 'Geist', sans-serif;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.18em;
@@ -278,7 +274,7 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  .font-display { font-family: 'Newsreader', Georgia, serif; }
+  .font-display { font-family: 'Geist', system-ui, sans-serif; }
 }
 
 /* ─────────────────────────────────────────────
@@ -659,7 +655,7 @@ footer [class*="text-[10px]"] { font-size: 11px; }
 html.rtl body *:not(.brand) { letter-spacing: 0 !important; }
 html.rtl .italic { font-style: normal; }
 html.rtl input[type="tel"] { direction: rtl; }
-html.rtl .section-title { font-family: 'Readex Pro', 'Figtree', system-ui, sans-serif; line-height: 1.35; }
+html.rtl .section-title { font-family: 'IBM Plex Sans Arabic', 'Geist', system-ui, sans-serif; line-height: 1.35; }
 html.rtl h1 { line-height: 1.25 !important; }
 
 /* ─────────────────────────────────────────────
@@ -675,7 +671,7 @@ html.rtl h1 { line-height: 1.25 !important; }
   /* The inner container already has side padding */
   section { padding-left: 0; padding-right: 0; }
   main > section { scroll-margin-top: 1.5rem; }
-  section[class*="py-"] { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  section[class*="py-"] { padding-top: 2.5rem; padding-bottom: 2.5rem; }
   main .px-6, footer .px-6 { padding-left: 1.25rem; padding-right: 1.25rem; }
 
   main [class*="text-[8.5px]"],
@@ -699,22 +695,58 @@ html.rtl h1 { line-height: 1.25 !important; }
 }
 
 /* ─────────────────────────────────────────────
-   TYPE — light serif headings, plain sentence-case labels
+   TYPE — one sans family, compact headings
 ───────────────────────────────────────────── */
-.font-display, .section-title { font-weight: 300; font-variant-numeric: lining-nums; }
+.font-display:where(:not(.classic *)), .section-title:where(:not(.classic *)) { font-weight: 600; font-variant-numeric: lining-nums; }
 .brand { font-family: 'Playfair Display', Georgia, serif !important; font-weight: 500; }
 .accent { color: #DDBD6B; }
-main .uppercase, footer .uppercase { text-transform: none; letter-spacing: 0; }
-.title-xl { font-size: clamp(2.5rem, 5.6vw, 5rem); }
-.title-lg { font-size: clamp(2rem, 4vw, 3.5rem); }
+main .uppercase:where(:not(.classic *)) { text-transform: none; letter-spacing: 0; }
+.title-xl { font-size: clamp(2.125rem, 4vw, 3.375rem); }
+.title-lg { font-size: clamp(1.625rem, 2.6vw, 2.25rem); }
 
 @media (max-width: 767px) {
   /* Texture lines read as noise on a small screen */
   main .grid-bg, main .grid-bg-fine, main .circuit-bg { display: none; }
-  html.rtl .title-xl { font-size: 2.25rem; }
-  html.rtl .title-lg { font-size: 1.8rem; }
+  html.rtl .title-xl { font-size: 2rem; }
+  html.rtl .title-lg { font-size: 1.5rem; }
 }
 
 /* Mobile menu open: lock the page and hide the sticky bar */
 body.menu-open { overflow: hidden; }
 body.menu-open .mobile-sticky { display: none; }
+
+/* ─────────────────────────────────────────────
+   CLASSIC — look of the first version, used by the tools strip,
+   founder, FAQ, call to action, contact and footer
+───────────────────────────────────────────── */
+.classic { font-family: 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; }
+html.rtl .classic { font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif; }
+.classic .font-display, .classic .section-title { font-family: 'Playfair Display', Georgia, serif; }
+.classic .section-title { font-weight: 500; line-height: 1.06; letter-spacing: -0.025em; }
+.classic .section-title .font-light { font-weight: 400; }
+.classic .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; }
+.classic .rounded-sm { border-radius: 2px; }
+.classic .btn-primary, .classic .btn-ghost {
+  padding: 18px 40px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; border-radius: 2px;
+}
+.classic .btn-primary {
+  font-weight: 600; color: #080808;
+  background: linear-gradient(135deg, #C9A84C 0%, #D4AF37 100%);
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25), 0 0 40px rgba(201, 168, 76, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.classic .btn-primary:hover {
+  background: linear-gradient(135deg, #D4AF37 0%, #F0D060 100%);
+  box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35), 0 0 60px rgba(201, 168, 76, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.classic .glass-premium {
+  border: 2px solid rgba(201, 168, 76, 0.2);
+  box-shadow: 0 0 80px rgba(201, 168, 76, 0.08), 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html.rtl .classic .btn-primary, html.rtl .classic .btn-ghost { font-size: 15px; }
+html.rtl .classic .section-label { font-size: 14px; }
+
+@media (max-width: 767px) {
+  section.classic[class*="py-"] { padding-top: 4rem; padding-bottom: 4rem; }
+  .classic .btn-primary, .classic .btn-ghost { padding: 15px 16px; font-size: 13px; letter-spacing: 0.08em; }
+  .classic .section-label { font-size: 12px; letter-spacing: 0.2em; }
+}
