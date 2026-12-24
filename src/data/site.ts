@@ -1,7 +1,9 @@
 /* Company links used across the site.
    Leave a value empty ('') and its icon/link stays hidden. */
 export const site = {
-  whatsapp: '212710891662',
+  whatsapp: '212606941174',
+  phone: '+212710891662',
+  crmUrl: 'https://crm.mehans.space/login',
   social: {
     instagram: '',
     linkedin: '',
