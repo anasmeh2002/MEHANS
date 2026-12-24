@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { whatsappLink } from '../../data/site';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { useLanguage } from '../../i18n';
 import { AnimatedSection } from '../ui/AnimatedSection';
 
@@ -74,7 +76,7 @@ export function CTA() {
 
         <AnimatedSection delay={0.08}>
           <h2 className="font-display font-medium text-stone-100 leading-[1.02] mb-6 md:mb-8"
-            style={{ fontSize: 'clamp(2.75rem, 7vw, 6rem)' }}
+            style={{ fontSize: 'clamp(2.25rem, 7vw, 6rem)' }}
           >
             {t.cta.headline1}{' '}
             <span className="block mt-2">
@@ -92,7 +94,7 @@ export function CTA() {
         </AnimatedSection>
 
         <AnimatedSection delay={0.26}>
-          <div className="flex flex-col xs:flex-row gap-3 md:gap-4 justify-center mb-12 md:mb-16">
+          <div className="flex flex-col xs:flex-row gap-3 md:gap-4 justify-center mb-8 md:mb-16">
             <button
               onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
               className="btn-primary group w-full xs:w-auto"
@@ -101,8 +103,9 @@ export function CTA() {
               {t.cta.cta}
               <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform duration-300 flip-rtl" />
             </button>
-            <a href="mailto:hello@mehans.space" className="btn-ghost w-full xs:w-auto justify-center min-h-[52px]">
-              hello@mehans.space
+            <a href={whatsappLink(t.whatsapp.prefill)} target="_blank" rel="noopener noreferrer" className="btn-ghost w-full xs:w-auto justify-center min-h-[52px]">
+              <WhatsAppIcon size={18} className="text-[#25D366]" />
+              {t.whatsapp.button}
             </a>
           </div>
         </AnimatedSection>

@@ -5,6 +5,7 @@ import { Hero } from './components/sections/Hero';
 import { DemoVideo } from './components/sections/DemoVideo';
 import { TrustedBy } from './components/sections/TrustedBy';
 import { AIWorkflow } from './components/sections/AIWorkflow';
+import { Compare } from './components/sections/Compare';
 import { Services } from './components/sections/Services';
 import { Process } from './components/sections/Process';
 import { Founder } from './components/sections/Founder';
@@ -26,6 +27,7 @@ export default function App() {
         <TrustedBy />
         <AIWorkflow />
         <Services />
+        <Compare />
         <Process />
         <Founder />
         <FAQ />

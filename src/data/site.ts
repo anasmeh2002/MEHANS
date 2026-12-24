@@ -1,0 +1,15 @@
+/* Company links used across the site.
+   Leave a value empty ('') and its icon/link stays hidden. */
+export const site = {
+  whatsapp: '212710891662',
+  social: {
+    instagram: '',
+    linkedin: '',
+    facebook: '',
+  },
+  privacyUrl: '',
+  termsUrl: '',
+};
+
+export const whatsappLink = (text: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

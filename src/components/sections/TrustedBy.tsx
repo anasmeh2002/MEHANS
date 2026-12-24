@@ -114,7 +114,6 @@ export function TrustedBy() {
     <section
       ref={sectionRef}
       className="relative bg-[#080808] overflow-hidden"
-      style={{ marginTop: '-50px' }}
     >
       {/* Top separator */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-stone-700/50 to-transparent" />
@@ -128,7 +127,7 @@ export function TrustedBy() {
       />
 
       {/* Header — pure CSS fade-up, no Framer Motion */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-10 text-center">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-8 md:pt-14 md:pb-10 text-center">
         <p className="trusted-fade-up text-[8.5px] font-bold tracking-[0.38em] uppercase text-gold-500 mb-3">
           {t.trustedBy.title}
         </p>
@@ -141,23 +140,23 @@ export function TrustedBy() {
       </div>
 
       {/* Marquee strip — min-height prevents CLS before lazy mount */}
-      <div className="relative pb-14" style={{ minHeight: '140px' }}>
+      <div className="relative pb-10 md:pb-14" style={{ minHeight: '104px' }}>
         {/* Left edge fade */}
         <div
           aria-hidden="true"
-          className="absolute left-0 top-0 bottom-0 w-28 md:w-48 z-10 pointer-events-none"
+          className="absolute left-0 top-0 bottom-0 w-14 md:w-48 z-10 pointer-events-none"
           style={{ background: 'linear-gradient(to right, #080808 0%, rgba(8,8,8,0) 100%)' }}
         />
         {/* Right edge fade */}
         <div
           aria-hidden="true"
-          className="absolute right-0 top-0 bottom-0 w-28 md:w-48 z-10 pointer-events-none"
+          className="absolute right-0 top-0 bottom-0 w-14 md:w-48 z-10 pointer-events-none"
           style={{ background: 'linear-gradient(to left, #080808 0%, rgba(8,8,8,0) 100%)' }}
         />
 
         {/* Scrolling row — only the track animates, not individual logos */}
         {visible && (
-          <div className="overflow-hidden group" aria-hidden="true">
+          <div className="overflow-hidden group" aria-hidden="true" dir="ltr">
             <div className="trusted-marquee-track flex w-max group-hover:[animation-play-state:paused]">
               {doubled.map((logo, i) => (
                 <LogoItem key={`${logo.name}-${i}`} logo={logo} />

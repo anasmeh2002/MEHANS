@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, useCallback, memo } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, Play, Zap, MessageCircle, CalendarCheck } from 'lucide-react';
 import { useLanguage } from '../../i18n';
+import { HeroChat } from '../ui/HeroChat';
 
 /* ─── Canvas particle field ─── */
 interface Particle {
@@ -89,9 +90,8 @@ export function Hero() {
   const [headlineIn, setHeadlineIn] = useState(false);
   const { scrollY } = useScroll();
   const imgY = useTransform(scrollY, [0, 800], [0, 100]);
-  const contentY = useTransform(scrollY, [0, 600], [0, 60]);
-  const fadeOut = useTransform(scrollY, [0, 420], [1, 0]);
-
+  const contentY = useTransform(scrollY, [0, 600], [0, window.innerWidth < 1024 ? 0 : 60]);
+  
   /* Mouse reactive background */
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -103,7 +103,7 @@ export function Hero() {
   const [imgTranslate, setImgTranslate] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const timer = setTimeout(() => setHeadlineIn(true), 2400);
+    const timer = setTimeout(() => setHeadlineIn(true), 800);
     return () => clearTimeout(timer);
   }, []);
 
@@ -135,9 +135,8 @@ export function Hero() {
       {/* Background image with parallax */}
       <motion.div style={{ y: imgY }} className="absolute inset-0 z-0">
         <div
-          className="absolute inset-0 bg-cover bg-center will-change-transform"
+          className="absolute inset-0 bg-cover bg-center will-change-transform bg-[url(/assets/images/hero/hero-800.webp)] md:bg-[url(/assets/images/hero/hero-1920.webp)]"
           style={{
-            backgroundImage: 'url(/assets/images/hero/alberto-castillo-q-mx4mSkK9zeo-unsplash.jpg)',
             transform: `scale(1.1) translate(${imgTranslate.x * 0.08}px, ${imgTranslate.y * 0.05}px)`,
             transition: 'transform 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
           }}
@@ -164,7 +163,7 @@ export function Hero() {
       />
 
       {/* Soft top light beam */}
-      <div className="absolute top-0 left-[22%] w-px h-64 bg-gradient-to-b from-gold-500/30 to-transparent z-[2] pointer-events-none" aria-hidden="true" />
+      <div className="hidden lg:block absolute top-0 left-[22%] w-px h-64 bg-gradient-to-b from-gold-500/30 to-transparent z-[2] pointer-events-none" aria-hidden="true" />
 
       {/* Ambient orbs */}
       <div className="absolute top-[28%] right-[14%] w-[520px] h-[520px] rounded-full bg-gold-500/[0.03] blur-[130px] orb-animate z-[1] pointer-events-none" />
@@ -175,9 +174,10 @@ export function Hero() {
 
       {/* Content */}
       <motion.div
-        style={{ y: contentY, opacity: fadeOut }}
-        className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-44 pb-36"
+        style={{ y: contentY }}
+        className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-28 pb-14 lg:pt-40 lg:pb-28"
       >
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_420px] gap-12 lg:gap-16 items-center">
         <div className="max-w-[680px]">
 
           {/* Eyebrow */}
@@ -185,7 +185,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 15 }}
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-4 mb-8"
+            className="flex items-center gap-4 mb-5 lg:mb-8"
           >
             <div className="w-10 h-px bg-gold-500/70" />
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-gold-500">
@@ -198,8 +198,8 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display font-semibold text-stone-100 leading-[1.05] mb-10 max-w-[600px]"
-            style={{ fontSize: 'clamp(2.8rem, 6.5vw, 6rem)', letterSpacing: '-0.02em' }}
+            className="font-display font-semibold text-stone-100 leading-[1.08] mb-6 lg:mb-8 max-w-[600px]"
+            style={{ fontSize: 'clamp(2.6rem, 5.4vw, 5rem)', letterSpacing: '-0.02em' }}
           >
             {t.hero.headline1}<br />
             <span className="italic font-light text-gradient-gold">{t.hero.headline2}</span>
@@ -210,8 +210,8 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="text-stone-400 font-light leading-[1.7] mb-8 max-w-[520px]"
-            style={{ fontSize: 'clamp(1rem, 1.35vw, 1.0625rem)' }}
+            className="text-stone-300 leading-[1.65] mb-6 max-w-[520px]"
+            style={{ fontSize: 'clamp(1.0625rem, 1.35vw, 1.125rem)' }}
           >
             {t.hero.subheadline}
           </motion.p>
@@ -221,19 +221,19 @@ export function Hero() {
             initial={{ opacity: 0, y: 15 }}
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-wrap gap-3 mb-12"
+            className="flex flex-wrap gap-x-5 gap-y-2.5 mb-8 lg:mb-10"
           >
             {[
-              { icon: '⚡', label: t.hero.badge1 },
-              { icon: '🕒', label: t.hero.badge2 },
-              { icon: '🛡', label: t.hero.badge3 },
+              { icon: Zap, label: t.hero.badge1 },
+              { icon: MessageCircle, label: t.hero.badge2 },
+              { icon: CalendarCheck, label: t.hero.badge3 },
             ].map((badge) => (
               <div
                 key={badge.label}
-                className="flex items-center gap-2.5 px-4 py-2.5 border border-gold-500/20 bg-gold-500/[0.035] rounded-sm backdrop-blur-sm"
+                className="flex items-center gap-2"
               >
-                <span className="text-[13px]">{badge.icon}</span>
-                <span className="text-stone-300 text-[11px] font-medium tracking-wide">{badge.label}</span>
+                <badge.icon size={16} className="text-gold-500" aria-hidden="true" />
+                <span className="text-stone-200 text-[14px] font-medium">{badge.label}</span>
               </div>
             ))}
           </motion.div>
@@ -244,11 +244,24 @@ export function Hero() {
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
           >
+            <div className="flex flex-col sm:flex-row gap-3">
             <MagneticCTA
               onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
               label={t.hero.cta}
             />
+            <button
+              onClick={() => document.querySelector('#demo')?.scrollIntoView({ behavior: 'smooth' })}
+              className="btn-ghost sm:whitespace-nowrap"
+            >
+              <Play size={15} aria-hidden="true" />
+              {t.hero.watchDemo}
+            </button>
+            </div>
+            <p className="text-stone-400 text-[14px] mt-4">{t.hero.reassurance}</p>
           </motion.div>
+        </div>
+
+        <HeroChat show={headlineIn} />
         </div>
 
         {/* Stats strip */}
@@ -256,16 +269,17 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={headlineIn ? { opacity: 1 } : {}}
           transition={{ duration: 0.9, delay: 0.48 }}
-          className="mt-28 pt-10 border-t border-stone-700/40 flex flex-wrap gap-12 lg:gap-20"
+          className="mt-12 lg:mt-20 pt-8 border-t border-stone-700/60 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7"
         >
           {[
             { v: t.hero.stat1Value, l: t.hero.stat1Label },
             { v: t.hero.stat2Value, l: t.hero.stat2Label },
             { v: t.hero.stat3Value, l: t.hero.stat3Label },
+            { v: t.hero.stat4Value, l: t.hero.stat4Label },
           ].map((s) => (
             <div key={s.l} className="flex flex-col gap-2">
               <span className="font-display text-2xl md:text-[1.75rem] font-medium text-gold-500 leading-none">{s.v}</span>
-              <span className="text-stone-500 text-[10px] font-semibold tracking-[0.2em] uppercase">{s.l}</span>
+              <span className="text-stone-400 text-[14px]">{s.l}</span>
             </div>
           ))}
         </motion.div>
@@ -276,8 +290,8 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.4, duration: 0.8 }}
-        onClick={() => document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' })}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/50"
+        onClick={() => document.querySelector('#demo')?.scrollIntoView({ behavior: 'smooth' })}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/50"
         aria-label={t.hero.scroll}
       >
         <span className="text-stone-800 text-[9px] tracking-[0.38em] uppercase group-hover:text-stone-600 transition-colors">{t.hero.scroll}</span>
