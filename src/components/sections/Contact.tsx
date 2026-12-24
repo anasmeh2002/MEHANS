@@ -4,7 +4,6 @@ import { Mail, Phone, MapPin, ArrowRight, CheckCircle2, User, AtSign, Building2,
 import { useLanguage } from '../../i18n';
 import { AnimatedSection } from '../ui/AnimatedSection';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
-import { whatsappLink } from '../../data/site';
 
 export function Contact() {
   const { t } = useLanguage();
@@ -69,7 +68,7 @@ export function Contact() {
 };
 
   return (
-    <section id="contact" className="classic py-24 md:py-44 lg:py-52 relative overflow-hidden">
+    <section id="contact" className="py-20 md:py-20 md:py-28 lg:py-32 relative overflow-hidden">
       {/* Premium gradient background */}
       <div className="absolute inset-0 bg-gradient-to-b from-stone-950 via-stone-900/95 to-stone-950" />
 
@@ -176,7 +175,7 @@ export function Contact() {
                           value={form.name}
                           onChange={update('name')}
                           aria-label={t.contact.formNamePlaceholder}
-                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-5 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
+                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-4 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-500"
                         />
                       </div>
                       <div className="relative">
@@ -192,7 +191,7 @@ export function Contact() {
                           value={form.email}
                           onChange={update('email')}
                           aria-label={t.contact.formEmailPlaceholder}
-                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-5 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
+                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-4 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-500"
                         />
                       </div>
                     </div>
@@ -212,7 +211,7 @@ export function Contact() {
                           value={form.company}
                           onChange={update('company')}
                           aria-label={t.contact.formCompanyPlaceholder}
-                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-5 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
+                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-4 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-500"
                         />
                       </div>
                       <div className="relative">
@@ -227,7 +226,7 @@ export function Contact() {
                           value={form.phone}
                           onChange={update('phone')}
                           aria-label={t.contact.formPhonePlaceholder}
-                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-5 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-600"
+                          className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-4 py-[18px] md:py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 placeholder:text-stone-500"
                         />
                       </div>
                     </div>
@@ -245,12 +244,12 @@ export function Contact() {
                         value={form.message}
                         onChange={update('message')}
                         aria-label={t.contact.formMessagePlaceholder}
-                        className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-5 py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 resize-none placeholder:text-stone-600"
+                        className="w-full bg-stone-900/90 border-2 border-stone-700/70 ps-14 pe-4 py-5 text-[16px] md:text-[15px] text-stone-200 rounded-sm outline-none transition-all duration-300 focus:border-gold-500/55 focus:bg-stone-900 resize-none placeholder:text-stone-500"
                       />
                     </div>
 
                     {/* Helper note */}
-                    <p className="text-stone-600 text-[12px] leading-[1.7] -mt-2">
+                    <p className="text-stone-400 text-[13px] leading-[1.7] -mt-2">
                       {t.contact.formNote}
                     </p>
 
@@ -279,11 +278,7 @@ export function Contact() {
             </div>
 
             {/* Contact info below */}
-            <div className="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-              <a href={whatsappLink(t.whatsapp.prefill)} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center gap-3 p-5 md:p-6 border border-stone-700/50 hover:border-gold-500/40 bg-stone-900/40 hover:bg-gold-500/[0.05] rounded-sm transition-all duration-300 min-h-[80px] md:min-h-0" aria-label={t.whatsapp.button}>
-                <WhatsAppIcon size={21} className="text-gold-500/60 group-hover:text-gold-500 transition-colors duration-300" />
-                <span className="text-stone-400 group-hover:text-gold-500 text-[13px] font-medium transition-colors duration-300" dir="ltr">+212 606 941 174</span>
-              </a>
+            <div className="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
               <a href="mailto:hello@mehans.space" className="group flex flex-col items-center gap-3 p-5 md:p-6 border border-stone-700/50 hover:border-gold-500/40 bg-stone-900/40 hover:bg-gold-500/[0.05] rounded-sm transition-all duration-300 min-h-[80px] md:min-h-0" aria-label="Email us at hello@mehans.space">
                 <Mail size={22} className="md:hidden text-gold-500/60 group-hover:text-gold-500 transition-colors duration-300" />
                 <Mail size={20} className="hidden md:block text-gold-500/60 group-hover:text-gold-500 transition-colors duration-300" />
@@ -294,10 +289,14 @@ export function Contact() {
                 <Phone size={20} className="hidden md:block text-gold-500/60 group-hover:text-gold-500 transition-colors duration-300" />
                 <span className="text-stone-400 group-hover:text-gold-500 text-[13px] font-medium transition-colors duration-300" dir="ltr">+212 710 891 662</span>
               </a>
+              <a href="https://wa.me/212606941174" target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center gap-3 p-5 md:p-6 border border-stone-700/50 hover:border-gold-500/40 bg-stone-900/40 hover:bg-gold-500/[0.05] rounded-sm transition-all duration-300 min-h-[80px] md:min-h-0" aria-label="WhatsApp +212 606 941 174">
+                <WhatsAppIcon size={21} className="text-gold-500/60 group-hover:text-gold-500 transition-colors duration-300" />
+                <span className="text-stone-400 group-hover:text-gold-500 text-[13px] font-medium transition-colors duration-300" dir="ltr">+212 606 941 174</span>
+              </a>
               <div className="flex flex-col items-center gap-3 p-5 md:p-6 border border-stone-700/50 bg-stone-900/40 rounded-sm">
                 <MapPin size={22} className="md:hidden text-gold-500/60" />
                 <MapPin size={20} className="hidden md:block text-gold-500/60" />
-                <span className="text-stone-500 text-[13px]">{t.contact.location}</span>
+                <span className="text-stone-400 text-[13px]">{t.contact.location}</span>
               </div>
             </div>
           </div>

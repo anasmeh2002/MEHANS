@@ -12,15 +12,15 @@ const ICONS = [
   (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-5 h-5" aria-hidden="true" key="7"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" /></svg>),
 ];
 
-const Step = memo(({ title, desc, icon, index, isLast }: { title: string; desc: string; icon: React.ReactNode; index: number; isLast: boolean }) => {
+const Step = memo(({ id, title, desc, icon, index, isLast }: { id: string; title: string; desc: string; icon: React.ReactNode; index: number; isLast: boolean }) => {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px 0px' });
 
   return (
-    <div ref={ref} className="relative flex gap-4 md:gap-8">
+    <div ref={ref} className="relative flex gap-6 md:gap-8">
       {/* Connector line + travelling dot */}
       {!isLast && (
-        <div className="absolute start-[22px] top-12 w-px" style={{ bottom: 0 }} aria-hidden="true">
+        <div className="absolute start-5 top-12 w-px" style={{ bottom: 0 }} aria-hidden="true">
           <motion.div
             initial={{ scaleY: 0, originY: 0 }}
             animate={inView ? { scaleY: 1 } : {}}
@@ -31,7 +31,7 @@ const Step = memo(({ title, desc, icon, index, isLast }: { title: string; desc: 
             initial={{ y: 0, opacity: 0 }}
             animate={inView ? { y: ['0%', '100%'], opacity: [0, 0.9, 0.9, 0] } : {}}
             transition={{ duration: 2.2, delay: 0.6, ease: 'linear', repeat: Infinity, repeatDelay: 1.2 }}
-            className="absolute top-0 -left-[3px] w-[7px] h-[7px] rounded-full bg-gold-400"
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-gold-400"
             style={{ boxShadow: '0 0 8px rgba(201,168,76,0.8)' }}
           />
         </div>
@@ -44,7 +44,7 @@ const Step = memo(({ title, desc, icon, index, isLast }: { title: string; desc: 
         transition={{ duration: 0.5, delay: index * 0.04, type: 'spring', stiffness: 220, damping: 20 }}
         className="relative z-10 flex-shrink-0"
       >
-        <div className="w-11 h-11 rounded-sm border border-gold-500/25 bg-stone-950 flex items-center justify-center text-gold-500 hover:border-gold-500/40 hover:text-gold-500 transition-all duration-300">
+        <div className="w-10 h-10 border border-stone-700/60 bg-stone-950 flex items-center justify-center text-stone-500 hover:border-gold-500/40 hover:text-gold-500 transition-all duration-300">
           {icon}
         </div>
       </motion.div>
@@ -54,12 +54,13 @@ const Step = memo(({ title, desc, icon, index, isLast }: { title: string; desc: 
         initial={{ opacity: 0, x: -16 }}
         animate={inView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 0.65, delay: index * 0.04 + 0.1, ease: [0.22, 1, 0.36, 1] }}
-        className="pb-7 md:pb-9 flex-1"
+        className="pb-12"
       >
-        <div className="flex items-center gap-3 mb-1">
-          <h3 className="text-[17px] font-medium text-stone-100">{title}</h3>
+        <div className="flex items-center gap-3 mb-1.5">
+          <span className="text-[11px] text-stone-400 tabular-nums font-mono tracking-wider">{id}</span>
+          <h3 className="text-[14px] font-semibold text-stone-200">{title}</h3>
         </div>
-        <p className="text-[16px] text-stone-400 leading-[1.5] max-w-md">{desc}</p>
+        <p className="text-[13px] text-stone-400 leading-[1.75] max-w-[280px]">{desc}</p>
       </motion.div>
     </div>
   );
@@ -76,13 +77,23 @@ export function AIWorkflow() {
     { id: '02', title: t.workflow.step2Title, desc: t.workflow.step2Desc },
     { id: '03', title: t.workflow.step3Title, desc: t.workflow.step3Desc },
     { id: '04', title: t.workflow.step4Title, desc: t.workflow.step4Desc },
+    { id: '05', title: t.workflow.step5Title, desc: t.workflow.step5Desc },
+    { id: '06', title: t.workflow.step6Title, desc: t.workflow.step6Desc },
+    { id: '07', title: t.workflow.step7Title, desc: t.workflow.step7Desc },
+  ];
+
+  const metrics = [
+    { v: t.workflow.metric1Value, l: t.workflow.metric1Label },
+    { v: t.workflow.metric2Value, l: t.workflow.metric2Label },
+    { v: t.workflow.metric3Value, l: t.workflow.metric3Label },
+    { v: t.workflow.metric4Value, l: t.workflow.metric4Label },
   ];
 
   return (
     <section
-      id="ai-workflow"
+      id="workflow"
       ref={sectionRef}
-      className="py-16 lg:py-24 bg-stone-950 relative overflow-hidden"
+      className="py-20 md:py-28 lg:py-36 bg-stone-950 relative overflow-hidden"
       aria-labelledby="workflow-heading"
     >
       <div className="absolute inset-0 circuit-bg opacity-30 pointer-events-none" />
@@ -95,26 +106,65 @@ export function AIWorkflow() {
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-start">
+        <div className="grid lg:grid-cols-2 gap-20 lg:gap-28 items-start">
 
           {/* Left — sticky heading */}
-          <div className="">
+          <div className="lg:sticky lg:top-32">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="section-label mb-6"
+            >
+              {t.labels.howItWorks}
+            </motion.p>
+
             <motion.h2
               id="workflow-heading"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="section-title title-lg lg:max-w-[400px]"
+              className="section-title leading-[1.05] mb-6"
+              style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)', letterSpacing: '-0.02em' }}
             >
               {t.workflow.headline1}
+              <br />
+              <span className="italic font-light text-stone-500">{t.workflow.headline2}</span>
             </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.16 }}
+              className="text-stone-400 text-[14px] leading-[1.85] max-w-sm mb-12"
+            >
+              {t.workflow.description}
+            </motion.p>
+
+            {/* Mini metrics */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.22 }}
+              className="grid grid-cols-2 gap-3"
+            >
+              {metrics.map((m) => (
+                <div key={m.l} className="glass-dark border border-stone-800/50 p-4 rounded-sm">
+                  <div className="font-display text-xl font-medium text-gold-500 leading-none mb-1">{m.v}</div>
+                  <div className="text-[11px] text-stone-400 uppercase tracking-wider font-semibold">{m.l}</div>
+                </div>
+              ))}
+            </motion.div>
           </div>
 
           {/* Right — steps */}
           <div className="relative pt-2">
             {steps.map((step, i) => (
-              <Step key={step.id} title={step.title} desc={step.desc} icon={ICONS[[0, 2, 4, 5][i]]} index={i} isLast={i === steps.length - 1} />
+              <Step key={step.id} id={step.id} title={step.title} desc={step.desc} icon={ICONS[i]} index={i} isLast={i === steps.length - 1} />
             ))}
           </div>
 

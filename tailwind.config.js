@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans:    ['Geist', 'system-ui', 'sans-serif'],
-        display: ['Geist', 'system-ui', 'sans-serif'],
+        sans:    ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Playfair Display', 'Georgia', 'serif'],
       },
       colors: {
         void:     '#080808',
@@ -80,7 +80,7 @@ export default {
       },
       borderRadius: {
         none: '0',
-        sm:   '8px',
+        sm:   '2px',
         DEFAULT: '0',
         md:   '4px',
         lg:   '8px',

@@ -26,6 +26,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.title = translations[language].meta.title;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
 
     if (language === 'ar') {

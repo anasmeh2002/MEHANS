@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 import { AnimatedSection } from '../ui/AnimatedSection';
 
@@ -23,7 +23,7 @@ export function CTA() {
   ];
 
   return (
-    <section className="classic py-20 md:py-32 lg:py-40 bg-void relative overflow-hidden">
+    <section className="py-20 md:py-20 md:py-28 lg:py-32 bg-void relative overflow-hidden">
       {/* Premium grid */}
       <div className="absolute inset-0 grid-bg opacity-35 pointer-events-none" />
 
@@ -84,7 +84,7 @@ export function CTA() {
         </AnimatedSection>
 
         <AnimatedSection delay={0.18}>
-          <p className="text-stone-500 leading-[1.85] mb-10 md:mb-12 max-w-lg mx-auto px-2"
+          <p className="text-stone-400 leading-[1.85] mb-10 md:mb-12 max-w-lg mx-auto px-2"
             style={{ fontSize: 'clamp(0.95rem, 1.4vw, 1.125rem)' }}
           >
             {t.cta.description}
@@ -114,12 +114,11 @@ export function CTA() {
                 key={item}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ delay: 0.4 + i * 0.08 }}
                 className="flex items-center gap-2.5"
               >
                 <div className="w-1.5 h-1.5 rounded-full bg-gold-500/70" />
-                <span className="text-stone-500 text-[11px] tracking-wide">{item}</span>
+                <span className="text-stone-400 text-[11px] tracking-wide">{item}</span>
               </motion.div>
             ))}
           </div>

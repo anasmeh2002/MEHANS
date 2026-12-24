@@ -73,7 +73,7 @@ export function WhyMehans() {
               <div className="relative aspect-[4/3] overflow-hidden border border-stone-700/50">
                 <img
                   src="/assets/images/services/afshin-t2y-biYtwYqao2k-unsplash.jpg"
-                  alt="MEHANS AI infrastructure"
+                  alt="MEHANS systems"
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />
