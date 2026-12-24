@@ -16,7 +16,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>('en');
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY) as Language | null;
+    // ?lang=fr in the URL (used by the hreflang tags) wins over the saved choice
+    const fromUrl = new URLSearchParams(window.location.search).get('lang');
+    const stored = (fromUrl && fromUrl in translations ? fromUrl : localStorage.getItem(STORAGE_KEY)) as Language | null;
     if (stored && translations[stored]) {
       setLanguageState(stored);
     }
