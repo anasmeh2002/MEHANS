@@ -1,29 +1,26 @@
 import { motion } from 'framer-motion';
-import {
-  Magnet, Filter, Database, MessageSquare, Calendar, TrendingUp,
-} from 'lucide-react';
+import { LayoutDashboard, KeyRound, Repeat, CalendarCheck, Globe, BookOpen, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { site } from '../../data/site';
 import { useLanguage } from '../../i18n';
 import { AnimatedSection } from '../ui/AnimatedSection';
 
-// Same order as serviceKeys
-const icons = [Magnet, Filter, Database, MessageSquare, Calendar, TrendingUp];
-
-const serviceKeys = [
-  'leadGen', 'leadQual', 'crm', 'whatsapp', 'appointment', 'sales',
-] as const;
-
-const tagKeys = [
-  'acquisition', 'intelligence', 'operations', 'communication', 'scheduling', 'revenue',
+const items = [
+  { key: 'crm', Icon: LayoutDashboard },
+  { key: 'portal', Icon: KeyRound },
+  { key: 'follow', Icon: Repeat },
+  { key: 'booking', Icon: CalendarCheck },
+  { key: 'website', Icon: Globe },
+  { key: 'brand', Icon: BookOpen },
 ] as const;
 
 export function Services() {
   const { t } = useLanguage();
 
-  const services = serviceKeys.map((key, i) => ({
-    Icon: icons[i],
-    title: t.services[`${key}Title` as keyof typeof t.services] || key,
-    description: t.services[`${key}Desc` as keyof typeof t.services] || key,
-    tag: t.services[tagKeys[i]] || tagKeys[i],
+  const services = items.map(({ key, Icon }) => ({
+    Icon,
+    title: t.services[`${key}Title`],
+    description: t.services[`${key}Desc`],
+    href: key === 'crm' ? site.crmUrl : '',
   }));
 
   return (
@@ -34,57 +31,44 @@ export function Services() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
 
         {/* Header row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8 mb-10 lg:mb-24">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8 mb-8 lg:mb-16">
           <div>
             <AnimatedSection delay={0}>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-px bg-gold-500" />
+              <div className="mb-4">
                 <span className="section-label">{t.labels.whatWeBuild}</span>
               </div>
             </AnimatedSection>
             <AnimatedSection delay={0.08}>
-              <h2 className="section-title" style={{ fontSize: 'clamp(2.25rem, 4.2vw, 3.75rem)' }}>
+              <h2 className="section-title title-lg">
                 {t.services.headline1}<br />
-                <span className="italic font-light text-stone-500">{t.services.headline2}</span>
+                <span className="text-stone-400">{t.services.headline2}</span>
               </h2>
             </AnimatedSection>
           </div>
           <AnimatedSection delay={0.12}>
-            <p className="text-stone-500 text-sm leading-[1.8] max-w-sm lg:text-end">
+            <p className="text-stone-400 text-[16px] md:text-[18px] leading-[1.5] max-w-sm lg:text-end">
               {t.services.description}
             </p>
           </AnimatedSection>
         </div>
 
         {/* Service grid - premium cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-stone-800/30">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-stone-300/10 border border-stone-300/10 rounded-lg overflow-hidden">
           {services.map((svc, i) => {
             const { Icon } = svc;
             return (
               <AnimatedSection key={svc.title} delay={i * 0.04}>
                 <motion.div
                   whileHover={{
-                    backgroundColor: 'rgba(255,255,255,0.03)',
-                    y: -4
+                    backgroundColor: 'rgba(28,25,20,1)'
                   }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative bg-stone-950 p-5 md:px-9 md:py-11 h-full md:min-h-[310px] flex md:flex-col gap-4 md:gap-7 cursor-default
-                    border border-stone-800/50 hover:border-gold-500/25 transition-all duration-500 relative overflow-hidden"
+                  className="group relative bg-stone-950 p-5 md:p-9 h-full flex md:flex-col gap-4 md:gap-8 cursor-default
+                    transition-all duration-500 relative overflow-hidden"
                 >
-                  {/* Corner accent on hover */}
-                  <div className="absolute top-0 left-0 w-12 h-px bg-gold-500/0 group-hover:bg-gold-500/60 transition-all duration-400" />
-                  <div className="absolute top-0 left-0 w-px h-12 bg-gold-500/0 group-hover:bg-gold-500/60 transition-all duration-400" />
-
-                  {/* Number + tag row */}
-                  <div className="hidden md:flex items-center justify-between">
-                    <span className="text-[10px] font-semibold tracking-[0.18em] text-stone-600">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="text-[9px] font-bold tracking-[0.28em] uppercase text-stone-700 group-hover:text-gold-500/70 transition-colors duration-300">
-                      {svc.tag}
-                    </span>
-                  </div>
 
                   {/* Icon - larger on mobile */}
-                  <div className="w-11 h-11 md:w-14 md:h-14 flex-shrink-0 border border-gold-500/30 md:border-stone-700/60 group-hover:border-gold-500/35 flex items-center justify-center transition-all duration-500 rounded-sm">
+                  <div className="w-11 h-11 md:w-12 md:h-12 flex-shrink-0 border border-gold-500/25 flex items-center justify-center transition-all duration-500 rounded-sm">
                     {Icon && (
                       <Icon
                         size={22}
@@ -96,44 +80,46 @@ export function Services() {
                       <Icon
                         size={20}
                         strokeWidth={1.5}
-                        className="hidden md:block text-stone-500 group-hover:text-gold-500 transition-colors duration-500"
+                        className="hidden md:block text-gold-500 transition-colors duration-500"
                       />
                     )}
                   </div>
 
                   {/* Title + description */}
-                  <div className="flex flex-col gap-1.5 md:gap-3 flex-1">
-                    <h3 className="text-stone-100 font-medium text-[16px] leading-snug md:text-[17px] group-hover:text-stone-100 transition-colors duration-300">
+                  <div className="flex flex-col gap-0.5 md:gap-2 flex-1">
+                    <h3 className="text-stone-100 font-medium text-[18px] leading-snug md:text-[20px] group-hover:text-stone-100 transition-colors duration-300">
                       {svc.title}
                     </h3>
-                    <p className="text-stone-500 text-[13px] leading-[1.8] font-light group-hover:text-stone-400 transition-colors duration-400">
+                    <p className="text-stone-400 text-[16px] leading-[1.5] group-hover:text-stone-400 transition-colors duration-400">
                       {svc.description}
                     </p>
+                    {svc.href && (
+                      <a href={svc.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 self-start text-gold-500 hover:text-gold-400 text-[15px] font-medium transition-colors min-h-[44px] md:min-h-0">
+                        {t.services.crmLink}
+                        <ArrowUpRight size={14} className="flip-rtl" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
 
-                  {/* Gold line reveal */}
-                  <div className="hidden md:block h-px bg-stone-800/50 group-hover:bg-gradient-to-r group-hover:from-gold-500/40 group-hover:to-transparent transition-all duration-500 w-full" />
                 </motion.div>
               </AnimatedSection>
             );
           })}
         </div>
 
-        {/* Bottom note */}
-        <AnimatedSection delay={0.45}>
-          <div className="mt-8 md:mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 md:gap-5 pt-6 md:pt-10 border-t border-stone-800/30">
-            <div className="flex items-center gap-3">
-              <div className="w-1.5 h-1.5 rounded-full bg-gold-500" />
-              <p className="text-stone-500 text-[13px]">
-                {t.services.note}
-              </p>
+        {/* Anything else: made to measure */}
+        <AnimatedSection delay={0.2}>
+          <div className="relative overflow-hidden mt-4 rounded-lg border border-gold-500/25 bg-gold-500/[0.07] p-6 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+            <div className="relative">
+              <h3 className="section-title" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}>{t.services.customTitle}</h3>
+              <p className="text-stone-400 text-[16px] md:text-[18px] leading-[1.5] mt-2">{t.services.customDesc}</p>
             </div>
             <button
               onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="text-gold-500/80 hover:text-gold-500 text-[13px] font-medium tracking-wide flex items-center gap-2 group transition-colors duration-300 flex-shrink-0"
+              className="btn-primary flex-shrink-0"
             >
-              {t.services.cta}
-              <span className="group-hover:translate-x-1 transition-transform duration-300 inline-block flip-rtl">→</span>
+              {t.services.customCta}
+              <ArrowRight size={14} className="flip-rtl" aria-hidden="true" />
             </button>
           </div>
         </AnimatedSection>

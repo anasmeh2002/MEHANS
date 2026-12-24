@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, useCallback, memo } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowRight, ChevronDown, Play, Zap, MessageCircle, CalendarCheck } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../../i18n';
-import { HeroChat } from '../ui/HeroChat';
 
 /* ─── Canvas particle field ─── */
 interface Particle {
@@ -131,7 +130,7 @@ export function Hero() {
   }, [onMouseMove, onMouseLeave]);
 
   return (
-    <section ref={containerRef} id="hero" className="relative min-h-screen flex items-center overflow-hidden bg-void">
+    <section ref={containerRef} id="hero" className="relative min-h-[94svh] md:min-h-screen flex items-end md:items-center overflow-hidden bg-void">
       {/* Background image with parallax */}
       <motion.div style={{ y: imgY }} className="absolute inset-0 z-0">
         <div
@@ -141,9 +140,9 @@ export function Hero() {
             transition: 'transform 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-void via-void/98 to-void/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-void via-transparent to-void/60" />
-        <div className="absolute inset-0 bg-void/25" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-void via-void/90 to-void/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-void via-void/80 to-void/30 md:via-transparent md:to-void/60" />
+        <div className="hidden md:block absolute inset-0 bg-void/15" />
       </motion.div>
 
       {/* Grid overlay */}
@@ -175,9 +174,8 @@ export function Hero() {
       {/* Content */}
       <motion.div
         style={{ y: contentY }}
-        className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-28 pb-14 lg:pt-40 lg:pb-28"
+        className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-40 pb-10 lg:pt-40 lg:pb-28"
       >
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_420px] gap-12 lg:gap-16 items-center">
         <div className="max-w-[680px]">
 
           {/* Eyebrow */}
@@ -185,10 +183,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 15 }}
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-4 mb-5 lg:mb-8"
+            className="mb-4 lg:mb-6"
           >
-            <div className="w-10 h-px bg-gold-500/70" />
-            <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-gold-500">
+            <span className="section-label">
               {t.hero.eyebrow}
             </span>
           </motion.div>
@@ -198,11 +195,10 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display font-semibold text-stone-100 leading-[1.08] mb-6 lg:mb-8 max-w-[600px]"
-            style={{ fontSize: 'clamp(2.6rem, 5.4vw, 5rem)', letterSpacing: '-0.02em' }}
+            className="section-title title-xl mb-5 lg:mb-7"
           >
             {t.hero.headline1}<br />
-            <span className="italic font-light text-gradient-gold">{t.hero.headline2}</span>
+            <span className="accent">{t.hero.headline2}</span>
           </motion.h1>
 
           {/* Subheadline — condensed */}
@@ -210,33 +206,11 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="text-stone-300 leading-[1.65] mb-6 max-w-[520px]"
-            style={{ fontSize: 'clamp(1.0625rem, 1.35vw, 1.125rem)' }}
+            className="text-stone-300 leading-[1.55] mb-8 lg:mb-10 max-w-[460px]"
+            style={{ fontSize: 'clamp(1.0625rem, 1.4vw, 1.25rem)' }}
           >
             {t.hero.subheadline}
           </motion.p>
-
-          {/* Badges */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={headlineIn ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.9, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-wrap gap-x-5 gap-y-2.5 mb-8 lg:mb-10"
-          >
-            {[
-              { icon: Zap, label: t.hero.badge1 },
-              { icon: MessageCircle, label: t.hero.badge2 },
-              { icon: CalendarCheck, label: t.hero.badge3 },
-            ].map((badge) => (
-              <div
-                key={badge.label}
-                className="flex items-center gap-2"
-              >
-                <badge.icon size={16} className="text-gold-500" aria-hidden="true" />
-                <span className="text-stone-200 text-[14px] font-medium">{badge.label}</span>
-              </div>
-            ))}
-          </motion.div>
 
           {/* CTA */}
           <motion.div
@@ -244,24 +218,11 @@ export function Hero() {
             animate={headlineIn ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="flex flex-col sm:flex-row gap-3">
             <MagneticCTA
               onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
               label={t.hero.cta}
             />
-            <button
-              onClick={() => document.querySelector('#demo')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-ghost sm:whitespace-nowrap"
-            >
-              <Play size={15} aria-hidden="true" />
-              {t.hero.watchDemo}
-            </button>
-            </div>
-            <p className="text-stone-400 text-[14px] mt-4">{t.hero.reassurance}</p>
           </motion.div>
-        </div>
-
-        <HeroChat show={headlineIn} />
         </div>
 
         {/* Stats strip */}
@@ -269,17 +230,16 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={headlineIn ? { opacity: 1 } : {}}
           transition={{ duration: 0.9, delay: 0.48 }}
-          className="mt-12 lg:mt-20 pt-8 border-t border-stone-700/60 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7"
+          className="mt-9 lg:mt-20 pt-6 lg:pt-9 border-t border-stone-300/15 grid grid-cols-3 lg:flex gap-4 lg:gap-20"
         >
           {[
             { v: t.hero.stat1Value, l: t.hero.stat1Label },
             { v: t.hero.stat2Value, l: t.hero.stat2Label },
             { v: t.hero.stat3Value, l: t.hero.stat3Label },
-            { v: t.hero.stat4Value, l: t.hero.stat4Label },
           ].map((s) => (
             <div key={s.l} className="flex flex-col gap-2">
-              <span className="font-display text-2xl md:text-[1.75rem] font-medium text-gold-500 leading-none">{s.v}</span>
-              <span className="text-stone-400 text-[14px]">{s.l}</span>
+              <span className="font-display text-[1.75rem] md:text-[2rem] text-stone-100 leading-none">{s.v}</span>
+              <span className="text-stone-400 text-[14px] leading-snug">{s.l}</span>
             </div>
           ))}
         </motion.div>
@@ -325,7 +285,7 @@ function MagneticCTA({ onClick, label }: { onClick: () => void; label: string })
       style={{ x: sx, y: sy }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      whileHover={{ scale: 1.03, boxShadow: '0 12px 40px rgba(201,168,76,0.35)' }}
+      whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.96 }}
       onClick={onClick}
       className="btn-primary group relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-void"
@@ -338,7 +298,7 @@ function MagneticCTA({ onClick, label }: { onClick: () => void; label: string })
         aria-hidden="true"
       />
       <span className="relative">{label}</span>
-      <ArrowRight size={14} className="relative group-hover:translate-x-0.5 transition-transform duration-300 flip-rtl" />
+      <ArrowRight size={17} className="relative group-hover:translate-x-0.5 transition-transform duration-300 flip-rtl" />
     </motion.button>
   );
 }

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, UserRound } from 'lucide-react';
+import { site } from '../../data/site';
 import { useLanguage } from '../../i18n';
 
 const links = [
@@ -28,6 +29,12 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // While the menu is open: no page scroll behind it, no sticky bar on top of it
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', mobileOpen);
+    return () => document.body.classList.remove('menu-open');
+  }, [mobileOpen]);
+
   const handleNav = (href: string) => {
     setMobileOpen(false);
     setActiveHref(href);
@@ -46,22 +53,22 @@ export function Navbar() {
             : 'bg-transparent border-transparent py-4 lg:py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3 lg:gap-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3 max-[359px]:gap-1 lg:gap-10">
 
           {/* Logo */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="group flex items-center gap-3.5 flex-shrink-0"
+            className="group flex items-center gap-3.5 max-[359px]:gap-2 flex-shrink-0"
           >
             <img
-              src="https://crm.mehans.space/logo.png"
+              src="/logo.png"
               alt="MEHANS"
               width={32}
               height={32}
               className="w-8 h-8 object-contain shrink-0"
             />
             <div>
-              <span className="brand font-display text-[18px] font-medium tracking-[0.2em] text-stone-100 leading-none">
+              <span className="brand font-display text-[18px] font-medium tracking-[0.2em] max-[359px]:tracking-[0.08em] text-stone-100 leading-none">
                 MEHANS
               </span>
               <div className="text-[8px] font-semibold tracking-[0.3em] uppercase text-gold-500/50 leading-none mt-1 hidden sm:block">
@@ -76,7 +83,7 @@ export function Navbar() {
               <button
                 key={l.href}
                 onClick={() => handleNav(l.href)}
-                className="relative text-[12px] font-medium tracking-[0.04em] transition-colors duration-350 group"
+                className="relative text-[15px] font-medium transition-colors duration-350 group"
                 style={{ color: activeHref === l.href ? '#C9A84C' : '#b5a99a' }}
               >
                 {t.nav[l.labelKey as keyof typeof t.nav] || l.labelKey}
@@ -93,7 +100,7 @@ export function Navbar() {
                 <button
                   key={lang.code}
                   onClick={() => setLanguage(lang.code)}
-                  className={`text-[10px] font-semibold tracking-[0.15em] uppercase px-2.5 py-1 transition-all duration-300 rounded-sm ${
+                  className={`text-[13px] font-medium px-2.5 py-1 transition-all duration-300 rounded-sm ${
                     language === lang.code
                       ? 'text-void bg-gold-500'
                       : 'text-stone-500 hover:text-stone-300'
@@ -107,15 +114,17 @@ export function Navbar() {
             </div>
 
             <a
-              href="tel:+212710891662"
-              className="text-[11px] tracking-wide font-medium transition-colors duration-300 no-flip"
-              style={{ color: '#a99e91' }}
+              href={site.crmUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-[15px] font-medium whitespace-nowrap text-stone-400 hover:text-gold-500 transition-colors duration-300"
             >
-              +212 710 891 662
+              <UserRound size={14} aria-hidden="true" />
+              {t.nav.login}
             </a>
             <button
               onClick={() => handleNav('#contact')}
-              className="btn-primary py-3 px-6 text-[10px] group"
+              className="btn-primary !py-2.5 !px-5 !text-[15px] group"
             >
               {t.nav.scheduleConsultation}
               <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform duration-200 flip-rtl" />
@@ -125,15 +134,15 @@ export function Navbar() {
           {/* Mobile: Language + Menu */}
           <div className="lg:hidden flex items-center gap-2 sm:gap-3">
             {/* Mobile Language Switcher */}
-            <div className="flex items-center gap-0.5 border border-stone-800/50 px-1.5 py-1 rounded-sm">
+            <div className="flex items-center border border-stone-300/20 bg-void/40 p-1 rounded-sm">
               {languages.map((lang) => (
                 <button
                   key={lang.code}
                   onClick={() => setLanguage(lang.code)}
-                  className={`text-[12px] font-semibold uppercase px-2 py-1.5 transition-all duration-300 rounded-sm min-h-[36px] min-w-[32px] sm:min-w-[36px] ${
+                  className={`text-[12px] font-semibold uppercase px-2 py-1.5 transition-all duration-300 rounded-sm min-h-[36px] min-w-[36px] max-[359px]:min-w-[30px] max-[359px]:px-1 ${
                     language === lang.code
                       ? 'text-void bg-gold-500'
-                      : 'text-stone-500 hover:text-stone-300'
+                      : 'text-stone-300 hover:text-stone-100'
                   }`}
                   aria-label={`Switch to ${lang.label}`}
                 >
@@ -145,7 +154,7 @@ export function Navbar() {
             {/* Mobile toggle */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="text-stone-600 hover:text-stone-300 transition-colors duration-250 w-11 h-11 flex items-center justify-center border border-stone-800/50"
+              className="text-stone-200 hover:text-stone-100 transition-colors duration-250 w-[46px] h-[46px] flex items-center justify-center border border-stone-300/20 bg-void/40 rounded-sm"
               aria-label={mobileOpen ? t.nav.close || 'Close menu' : t.nav.open || 'Open menu'}
               aria-expanded={mobileOpen}
             >
@@ -176,7 +185,7 @@ export function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 + 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => handleNav(l.href)}
-                  className="text-left text-[1.5rem] font-display text-stone-200 hover:text-gold-500 transition-colors duration-300 py-5 min-h-[56px]"
+                  className="text-start text-[1.75rem] font-display text-stone-200 hover:text-gold-500 transition-colors duration-300 py-5 min-h-[56px]"
                 >
                   {t.nav[l.labelKey as keyof typeof t.nav] || l.labelKey}
                 </motion.button>
@@ -188,10 +197,14 @@ export function Navbar() {
               transition={{ delay: 0.38 }}
               className="px-6 mt-8 flex flex-col gap-4 relative z-10"
             >
-              <button onClick={() => handleNav('#contact')} className="btn-primary justify-center py-4 text-[11px]">
+              <button onClick={() => handleNav('#contact')} className="btn-primary justify-center">
                 {t.nav.scheduleConsultation}
                 <ArrowRight size={15} className="flip-rtl" />
               </button>
+              <a href={site.crmUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost justify-center">
+                <UserRound size={15} aria-hidden="true" />
+                {t.nav.login}
+              </a>
               <a href="tel:+212710891662" className="flex items-center justify-center text-stone-300 text-base py-3 hover:text-gold-500 transition-colors duration-250 no-flip">
                 +212 710 891 662
               </a>

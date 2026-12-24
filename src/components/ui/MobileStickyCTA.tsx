@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import { useLanguage } from '../../i18n';
-import { whatsappLink } from '../../data/site';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import { site } from '../../data/site';
 
 export function MobileStickyCTA() {
   const { t } = useLanguage();
@@ -46,7 +45,7 @@ export function MobileStickyCTA() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
+          className="mobile-sticky fixed bottom-0 left-0 right-0 z-50 md:hidden"
           style={{
             paddingBottom: 'env(safe-area-inset-bottom, 0px)',
           }}
@@ -54,24 +53,20 @@ export function MobileStickyCTA() {
           aria-label="Quick contact action"
         >
           <div
-            className="bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-gold-500/20 shadow-[0_-4px_30px_rgba(0,0,0,0.5)]"
+            className="bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-stone-300/10"
           >
-            {/* Gold top accent line */}
-            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
 
             <div className="flex items-center gap-3 px-4 py-3">
               <a
-                href={whatsappLink(t.whatsapp.prefill)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t.whatsapp.button}
-                className="w-[52px] h-[52px] flex-shrink-0 flex items-center justify-center rounded-sm bg-[#25D366] text-white active:scale-[0.97] transition-transform duration-150"
+                href={`tel:${site.phone}`}
+                aria-label={t.mobileCta.call}
+                className="w-[52px] h-[52px] flex-shrink-0 flex items-center justify-center rounded-sm border border-gold-500/50 text-gold-500 active:scale-[0.97] transition-transform duration-150"
               >
-                <WhatsAppIcon size={25} />
+                <Phone size={20} aria-hidden="true" />
               </a>
               <button
                 onClick={scrollToContact}
-                className="flex-1 flex items-center justify-center gap-2 px-4 bg-gradient-to-r from-gold-500 to-gold-400 text-[#080808] text-[15px] font-semibold rounded-sm active:scale-[0.98] transition-transform duration-150 min-h-[52px]"
+                className="flex-1 flex items-center justify-center gap-2 px-4 bg-[#D9B75E] text-[#0d0b07] text-[16px] font-semibold rounded-sm active:scale-[0.98] transition-transform duration-150 min-h-[52px]"
               >
                 <span>{t.mobileCta.button}</span>
                 <ArrowRight size={16} className="flip-rtl" />
