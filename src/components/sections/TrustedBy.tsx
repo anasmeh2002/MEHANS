@@ -72,15 +72,12 @@ function LogoItem({ logo }: { logo: typeof logos[number] }) {
       <svg
         viewBox={logo.viewBox}
         fill="currentColor"
-        className="h-8 md:h-9 w-auto"
+        className="h-7 md:h-8 w-auto"
         aria-label={logo.name}
         role="img"
       >
         <path d={logo.path} />
       </svg>
-      <span className="trusted-logo-name mt-2 text-[9px] font-medium tracking-[0.12em] uppercase text-stone-600">
-        {logo.name}
-      </span>
     </div>
   );
 }
@@ -127,20 +124,14 @@ export function TrustedBy() {
       />
 
       {/* Header — pure CSS fade-up, no Framer Motion */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-8 md:pt-14 md:pb-10 text-center">
-        <p className="trusted-fade-up text-[8.5px] font-bold tracking-[0.38em] uppercase text-gold-500 mb-3">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-8 pb-6 md:pt-12 md:pb-8 text-center">
+        <p className="trusted-fade-up text-[15px] md:text-[16px] text-stone-400">
           {t.trustedBy.title}
-        </p>
-        <p
-          className="trusted-fade-up text-stone-600 text-[13px] max-w-md mx-auto leading-relaxed"
-          style={{ animationDelay: '0.1s' }}
-        >
-          {t.trustedBy.description}
         </p>
       </div>
 
       {/* Marquee strip — min-height prevents CLS before lazy mount */}
-      <div className="relative pb-10 md:pb-14" style={{ minHeight: '104px' }}>
+      <div className="relative pb-8 md:pb-12" style={{ minHeight: '64px' }}>
         {/* Left edge fade */}
         <div
           aria-hidden="true"

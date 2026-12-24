@@ -1,10 +1,10 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
-import { Clock, Phone, Search, Settings, Rocket, LineChart } from 'lucide-react';
+import { ArrowRight, Phone, PencilRuler, Hammer, Rocket } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 import { AnimatedSection } from '../ui/AnimatedSection';
 
-const icons = [Phone, Search, Settings, Settings, Rocket, LineChart];
+const icons = [Phone, PencilRuler, Hammer, Rocket];
 
 export function Process() {
   const { t } = useLanguage();
@@ -13,12 +13,10 @@ export function Process() {
   const lineH = useTransform(scrollYProgress, [0.08, 0.88], ['0%', '100%']);
 
   const steps = [
-    { number: '01', title: t.process.step1Title, description: t.process.step1Desc, duration: t.process.step1Duration },
-    { number: '02', title: t.process.step2Title, description: t.process.step2Desc, duration: t.process.step2Duration },
-    { number: '03', title: t.process.step3Title, description: t.process.step3Desc, duration: t.process.step3Duration },
-    { number: '04', title: t.process.step4Title, description: t.process.step4Desc, duration: t.process.step4Duration },
-    { number: '05', title: t.process.step5Title, description: t.process.step5Desc, duration: t.process.step5Duration },
-    { number: '06', title: t.process.step6Title, description: t.process.step6Desc, duration: t.process.step6Duration },
+    { number: '01', title: t.process.step1Title, description: t.process.step1Desc },
+    { number: '02', title: t.process.step2Title, description: t.process.step2Desc },
+    { number: '03', title: t.process.step3Title, description: t.process.step3Desc },
+    { number: '04', title: t.process.step4Title, description: t.process.step4Desc },
   ];
 
   return (
@@ -28,34 +26,28 @@ export function Process() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
 
         {/* Header */}
-        <div className="grid lg:grid-cols-2 gap-4 lg:gap-10 mb-10 lg:mb-24 items-end">
+        <div className="mb-8 lg:mb-16">
           <div>
             <AnimatedSection delay={0}>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-px bg-gold-500" />
+              <div className="mb-4">
                 <span className="section-label">{t.nav.process}</span>
               </div>
             </AnimatedSection>
             <AnimatedSection delay={0.08}>
-              <h2 className="section-title" style={{ fontSize: 'clamp(2.25rem, 4.2vw, 3.75rem)' }}>
+              <h2 className="section-title title-lg">
                 {t.process.headline1}<br />
-                <span className="italic font-light text-stone-500">{t.process.headline2}</span>
+                <span className="text-stone-400">{t.process.headline2}</span>
               </h2>
             </AnimatedSection>
           </div>
-          <AnimatedSection delay={0.14}>
-            <p className="text-stone-500 text-[14px] leading-[1.85]">
-              {t.process.description}
-            </p>
-          </AnimatedSection>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-28 items-start">
 
           {/* Left: image block */}
           <AnimatedSection delay={0.1} direction="right">
-            <div className="relative overflow-hidden">
-              <div className="aspect-[16/10] lg:aspect-[4/3] overflow-hidden border border-stone-700/50">
+            <div className="relative overflow-hidden rounded-lg">
+              <div className="aspect-[16/10] lg:aspect-[4/3] overflow-hidden">
                 <img
                   src="/assets/images/process/process-1200.webp"
                   alt="MEHANS AI deployment process"
@@ -65,13 +57,11 @@ export function Process() {
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/35 to-transparent" />
               </div>
 
-              <div className="absolute top-5 left-5 w-10 h-10 border-l-2 border-t-2 border-gold-500/35" />
-              <div className="absolute bottom-5 right-5 w-10 h-10 border-r-2 border-b-2 border-gold-500/35" />
 
-              <div className="absolute bottom-5 left-5">
-                <div className="glass-dark px-5 py-4 md:px-7 md:py-5 border border-gold-500/15 rounded-sm">
-                  <div className="font-display text-[28px] font-medium text-gold-500 leading-none">{t.process.deploymentValue}</div>
-                  <div className="text-stone-400 text-[12px] mt-1.5">{t.process.deploymentLabel}</div>
+              <div className="absolute bottom-5 start-5 md:bottom-8 md:start-8">
+                <div className="">
+                  <div className="font-display text-[2rem] md:text-[2.75rem] text-stone-100 leading-none">{t.process.deploymentValue}</div>
+                  <div className="text-stone-300 text-[15px] mt-1.5">{t.process.deploymentLabel}</div>
                 </div>
               </div>
             </div>
@@ -92,26 +82,22 @@ export function Process() {
                     <motion.div
                       whileHover={{ x: 6 }}
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      className="group relative flex gap-4 md:gap-7 pb-7 md:pb-10 cursor-default"
+                      className="group relative flex gap-4 md:gap-7 pb-7 md:pb-12 cursor-default"
                     >
                       {/* Circle node - larger on mobile */}
-                      <div className="flex-shrink-0 w-12 h-12 md:w-12 md:h-12 border border-stone-700/60 group-hover:border-gold-500/45 bg-stone-950 flex items-center justify-center z-10 relative transition-all duration-400 rounded-sm">
-                        <Icon size={18} className="md:hidden text-stone-500 group-hover:text-gold-500 transition-colors duration-300" strokeWidth={1.5} />
-                        <Icon size={15} className="hidden md:block text-stone-500 group-hover:text-gold-500 transition-colors duration-300" strokeWidth={1.5} />
+                      <div className="flex-shrink-0 w-11 h-11 border border-gold-500/25 bg-stone-950 flex items-center justify-center z-10 relative transition-all duration-400 rounded-sm">
+                        <Icon size={18} className="md:hidden text-gold-500 transition-colors duration-300" strokeWidth={1.5} />
+                        <Icon size={15} className="hidden md:block text-gold-500 transition-colors duration-300" strokeWidth={1.5} />
                       </div>
 
                       {/* Content */}
-                      <div className="pt-2.5 flex-1">
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0 mb-2">
-                          <h3 className="text-stone-200 font-medium text-[15px] md:text-[15px] group-hover:text-stone-100 transition-colors duration-300">
+                      <div className="flex-1">
+                        <div className="mb-1">
+                          <h3 className="text-stone-100 font-medium text-[18px] group-hover:text-stone-100 transition-colors duration-300">
                             {step.title}
                           </h3>
-                          <div className="flex items-center gap-1.5 text-stone-600 text-[11px]">
-                            <Clock size={11} strokeWidth={1.5} />
-                            <span>{step.duration}</span>
-                          </div>
                         </div>
-                        <p className="text-stone-500 text-[13px] md:text-[13px] leading-[1.75]">{step.description}</p>
+                        <p className="text-stone-400 text-[16px] leading-[1.5]">{step.description}</p>
                       </div>
                     </motion.div>
                   </AnimatedSection>
@@ -120,14 +106,14 @@ export function Process() {
             </div>
 
             <AnimatedSection delay={0.55}>
-              <div className="md:ps-[76px] pt-2">
+              <div className="hidden md:block ps-[72px]">
                 <button
                   onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
                   className="btn-primary group w-full md:w-auto"
                   aria-label={t.process.cta}
                 >
                   {t.process.cta}
-                  <span className="group-hover:translate-x-0.5 transition-transform duration-200 inline-block flip-rtl">→</span>
+                  <ArrowRight size={17} className="flip-rtl" aria-hidden="true" />
                 </button>
               </div>
             </AnimatedSection>
