@@ -3,7 +3,6 @@
 export const site = {
   whatsapp: '212606941174',
   phone: '+212710891662',
-  crmUrl: 'https://crm.mehans.space/login',
   social: {
     instagram: '',
     linkedin: '',
