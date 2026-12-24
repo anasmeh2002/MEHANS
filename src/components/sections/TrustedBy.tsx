@@ -72,12 +72,15 @@ function LogoItem({ logo }: { logo: typeof logos[number] }) {
       <svg
         viewBox={logo.viewBox}
         fill="currentColor"
-        className="h-7 md:h-8 w-auto"
+        className="h-8 md:h-9 w-auto"
         aria-label={logo.name}
         role="img"
       >
         <path d={logo.path} />
       </svg>
+      <span className="trusted-logo-name mt-2 text-[9px] font-medium tracking-[0.12em] uppercase text-stone-600">
+        {logo.name}
+      </span>
     </div>
   );
 }
@@ -110,7 +113,7 @@ export function TrustedBy() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#080808] overflow-hidden"
+      className="classic relative bg-[#080808] overflow-hidden"
     >
       {/* Top separator */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-stone-700/50 to-transparent" />
@@ -124,24 +127,30 @@ export function TrustedBy() {
       />
 
       {/* Header — pure CSS fade-up, no Framer Motion */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-8 pb-6 md:pt-12 md:pb-8 text-center">
-        <p className="trusted-fade-up text-[15px] md:text-[16px] text-stone-400">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-10 text-center">
+        <p className="trusted-fade-up text-[8.5px] font-bold tracking-[0.38em] uppercase text-gold-500 mb-3">
           {t.trustedBy.title}
+        </p>
+        <p
+          className="trusted-fade-up text-stone-600 text-[13px] max-w-md mx-auto leading-relaxed"
+          style={{ animationDelay: '0.1s' }}
+        >
+          {t.trustedBy.description}
         </p>
       </div>
 
       {/* Marquee strip — min-height prevents CLS before lazy mount */}
-      <div className="relative pb-8 md:pb-12" style={{ minHeight: '64px' }}>
+      <div className="relative pb-14" style={{ minHeight: '140px' }}>
         {/* Left edge fade */}
         <div
           aria-hidden="true"
-          className="absolute left-0 top-0 bottom-0 w-14 md:w-48 z-10 pointer-events-none"
+          className="absolute left-0 top-0 bottom-0 w-28 md:w-48 z-10 pointer-events-none"
           style={{ background: 'linear-gradient(to right, #080808 0%, rgba(8,8,8,0) 100%)' }}
         />
         {/* Right edge fade */}
         <div
           aria-hidden="true"
-          className="absolute right-0 top-0 bottom-0 w-14 md:w-48 z-10 pointer-events-none"
+          className="absolute right-0 top-0 bottom-0 w-28 md:w-48 z-10 pointer-events-none"
           style={{ background: 'linear-gradient(to left, #080808 0%, rgba(8,8,8,0) 100%)' }}
         />
 
