@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowRight, UserRound } from 'lucide-react';
-import { site } from '../../data/site';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 
 const links = [
@@ -113,15 +112,6 @@ export function Navbar() {
               ))}
             </div>
 
-            <a
-              href={site.crmUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-[15px] font-medium whitespace-nowrap text-stone-400 hover:text-gold-500 transition-colors duration-300"
-            >
-              <UserRound size={14} aria-hidden="true" />
-              {t.nav.login}
-            </a>
             <button
               onClick={() => handleNav('#contact')}
               className="btn-primary !py-2.5 !px-5 !text-[15px] group"
@@ -172,7 +162,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-void/98 backdrop-blur-2xl flex flex-col overflow-hidden"
+            className="fixed inset-0 z-40 bg-void flex flex-col overflow-hidden"
           >
             {/* Grid overlay */}
             <div className="absolute inset-0 grid-bg-fine opacity-50 pointer-events-none" />
@@ -185,7 +175,7 @@ export function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 + 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => handleNav(l.href)}
-                  className="text-start text-[1.75rem] font-display text-stone-200 hover:text-gold-500 transition-colors duration-300 py-5 min-h-[56px]"
+                  className="text-start text-[1.25rem] font-medium text-stone-200 hover:text-gold-500 transition-colors duration-300 py-4 min-h-[56px]"
                 >
                   {t.nav[l.labelKey as keyof typeof t.nav] || l.labelKey}
                 </motion.button>
@@ -201,10 +191,6 @@ export function Navbar() {
                 {t.nav.scheduleConsultation}
                 <ArrowRight size={15} className="flip-rtl" />
               </button>
-              <a href={site.crmUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost justify-center">
-                <UserRound size={15} aria-hidden="true" />
-                {t.nav.login}
-              </a>
               <a href="tel:+212710891662" className="flex items-center justify-center text-stone-300 text-base py-3 hover:text-gold-500 transition-colors duration-250 no-flip">
                 +212 710 891 662
               </a>
