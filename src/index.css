@@ -19,9 +19,9 @@
   body {
     background-color: #0a0a0a;
     color: #f0ebe5;
-    font-family: 'Geist', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
-    letter-spacing: 0;
+    letter-spacing: -0.01em;
   }
 
   /* RTL Arabic styling */
@@ -29,8 +29,15 @@
     direction: rtl;
   }
 
+  /* letter-spacing breaks the joins between Arabic letters */
+  html.rtl body [class*="tracking-"]:not([dir="ltr"]):not(.font-display),
+  html.rtl .section-label, html.rtl .btn-primary, html.rtl .btn-ghost { letter-spacing: 0; }
+  html.rtl .section-label { font-size: 13px; }
+  html.rtl .btn-primary, html.rtl .btn-ghost { font-size: 14px; }
+  html.rtl .italic { font-style: normal; }
+
   html.rtl body {
-    font-family: 'IBM Plex Sans Arabic', 'Geist', system-ui, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
     letter-spacing: 0;
   }
 
@@ -39,7 +46,7 @@
   html.rtl h3,
   html.rtl h4,
   html.rtl .font-display {
-    font-family: 'IBM Plex Sans Arabic', 'Geist', system-ui, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'Amiri', 'Playfair Display', Georgia, serif;
   }
 
   /* Flip animations for RTL */
@@ -87,8 +94,6 @@
   /* Flip text alignment for RTL */
   html.rtl .text-left { text-align: right; }
   html.rtl .text-right { text-align: left; }
-
-  /* Flex rows mirror by themselves under dir=rtl: no override needed */
 
   /* Keep specific elements from flipping */
   html.rtl .no-flip {
@@ -150,7 +155,11 @@
     background: linear-gradient(135deg, rgba(22, 22, 22, 0.9) 0%, rgba(15, 15, 15, 0.95) 100%);
     backdrop-filter: blur(40px) saturate(180%);
     -webkit-backdrop-filter: blur(40px) saturate(180%);
-    border: 1px solid rgba(245, 240, 232, 0.12);
+    border: 2px solid rgba(201, 168, 76, 0.2);
+    box-shadow:
+      0 0 80px rgba(201, 168, 76, 0.08),
+      0 25px 50px -12px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
   /* Gold text gradient */
@@ -163,18 +172,34 @@
 
   /* Buttons - Premium luxury with improved contrast */
   .btn-primary {
-    @apply relative inline-flex items-center justify-center gap-2.5 px-5 py-3 min-h-[48px] font-medium text-[16px] overflow-hidden cursor-pointer rounded-sm;
-    background: #D9B75E;
-    color: #0d0b07;
+    @apply relative inline-flex items-center justify-center gap-3 px-10 py-[18px] font-semibold text-[11px] tracking-[0.22em] uppercase overflow-hidden cursor-pointer rounded-sm;
+    background: linear-gradient(135deg, #C9A84C 0%, #D4AF37 100%);
+    color: #080808;
     border: none;
+    box-shadow:
+      0 4px 20px rgba(201, 168, 76, 0.25),
+      0 0 40px rgba(201, 168, 76, 0.1),
+      inset 0 1px 0 rgba(255,255,255,0.2);
     transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .btn-primary:hover { background: #E8CB7C; }
-  .btn-primary:active { background: #C9A84C; }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 8px 30px rgba(201, 168, 76, 0.35),
+      0 0 60px rgba(201, 168, 76, 0.15),
+      inset 0 1px 0 rgba(255,255,255,0.25);
+    background: linear-gradient(135deg, #D4AF37 0%, #F0D060 100%);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow:
+      0 2px 10px rgba(201, 168, 76, 0.2),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+  }
   .btn-primary > * { position: relative; z-index: 1; }
 
   .btn-ghost {
-    @apply relative inline-flex items-center justify-center gap-2.5 px-5 py-3 min-h-[48px] font-medium text-[16px] cursor-pointer rounded-sm;
+    @apply relative inline-flex items-center justify-center gap-3 px-10 py-[18px] font-medium text-[11px] tracking-[0.22em] uppercase cursor-pointer rounded-sm;
     background: transparent;
     color: #a8a29e;
     border: 1px solid rgba(168, 162, 158, 0.4);
@@ -189,17 +214,17 @@
 
   /* Section labels */
   .section-label {
-    @apply inline-flex items-center text-[15px] font-medium;
+    @apply inline-flex items-center text-[11px] font-bold tracking-[0.3em] uppercase;
     color: #C9A84C;
   }
 
   /* Typography scale - improved contrast */
   .section-title {
-    font-family: 'Geist', system-ui, sans-serif;
-    font-weight: 600;
-    line-height: 1.15;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+    line-height: 1.06;
     color: #f8f4ef;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
   }
 
   .section-subtitle {
@@ -223,7 +248,7 @@
 
   /* Number label */
   .num-label {
-    font-family: 'Geist', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.18em;
@@ -274,7 +299,7 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  .font-display { font-family: 'Geist', system-ui, sans-serif; }
+  .font-display { font-family: 'Playfair Display', Georgia, serif; }
 }
 
 /* ─────────────────────────────────────────────
@@ -606,6 +631,7 @@ textarea:focus-visible {
     min-height: 48px;
     padding-top: 0.875rem;
     padding-bottom: 0.875rem;
+    font-size: 12px;
   }
   /* Prevent text overflow on small screens */
   h1, h2, h3 {
@@ -632,121 +658,4 @@ button {
 html, body {
   max-width: 100%;
   overflow-x: hidden;
-}
-
-/* ─────────────────────────────────────────────
-   READABILITY — text greys that meet AA on the dark background
-───────────────────────────────────────────── */
-.text-stone-500 { color: #a99e91; }
-.text-stone-600 { color: #9c9286; }
-.text-stone-700 { color: #91877c; }
-.text-stone-800 { color: #8a8076; }
-form .placeholder\:text-stone-600::placeholder { color: #9c9286; }
-
-main [class*="text-[8.5px]"],
-main [class*="text-[9px]"],
-main [class*="text-[10px]"],
-footer [class*="text-[9px]"],
-footer [class*="text-[10px]"] { font-size: 11px; }
-
-/* ─────────────────────────────────────────────
-   ARABIC — connected letters must not be spaced or slanted
-───────────────────────────────────────────── */
-html.rtl body *:not(.brand) { letter-spacing: 0 !important; }
-html.rtl .italic { font-style: normal; }
-html.rtl input[type="tel"] { direction: rtl; }
-html.rtl .section-title { font-family: 'IBM Plex Sans Arabic', 'Geist', system-ui, sans-serif; line-height: 1.35; }
-html.rtl h1 { line-height: 1.25 !important; }
-
-/* ─────────────────────────────────────────────
-   SYSTEM MOTION
-───────────────────────────────────────────── */
-@keyframes motionTick { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.motion-tick { animation: motionTick linear both; }
-
-/* ─────────────────────────────────────────────
-   PHONE LAYOUT
-───────────────────────────────────────────── */
-@media (max-width: 767px) {
-  /* The inner container already has side padding */
-  section { padding-left: 0; padding-right: 0; }
-  main > section { scroll-margin-top: 1.5rem; }
-  section[class*="py-"] { padding-top: 2.5rem; padding-bottom: 2.5rem; }
-  main .px-6, footer .px-6 { padding-left: 1.25rem; padding-right: 1.25rem; }
-
-  main [class*="text-[8.5px]"],
-  main [class*="text-[9px]"],
-  main [class*="text-[10px]"],
-  main [class*="text-[11px]"],
-  footer [class*="text-[9px]"],
-  footer [class*="text-[10px]"] { font-size: 12px; }
-  main [class*="text-[12px]"],
-  footer [class*="text-[12px]"] { font-size: 14px; }
-  main p[class*="text-[13px]"],
-  main p[class*="text-[14px]"],
-  main p.text-sm { font-size: 16px; line-height: 1.5; }
-  main h3[class*="text-[14px]"],
-  main h3[class*="text-[15px]"],
-  main h3[class*="text-[16px]"] { font-size: 18px; }
-
-
-  /* Blurs this large are costly on phones and barely visible */
-  main [class*="blur-[1"] { display: none; }
-}
-
-/* ─────────────────────────────────────────────
-   TYPE — one sans family, compact headings
-───────────────────────────────────────────── */
-.font-display:where(:not(.classic *)), .section-title:where(:not(.classic *)) { font-weight: 600; font-variant-numeric: lining-nums; }
-.brand { font-family: 'Playfair Display', Georgia, serif !important; font-weight: 500; }
-.accent { color: #DDBD6B; }
-main .uppercase:where(:not(.classic *)) { text-transform: none; letter-spacing: 0; }
-.title-xl { font-size: clamp(2.125rem, 4vw, 3.375rem); }
-.title-lg { font-size: clamp(1.625rem, 2.6vw, 2.25rem); }
-
-@media (max-width: 767px) {
-  /* Texture lines read as noise on a small screen */
-  main .grid-bg, main .grid-bg-fine, main .circuit-bg { display: none; }
-  html.rtl .title-xl { font-size: 2rem; }
-  html.rtl .title-lg { font-size: 1.5rem; }
-}
-
-/* Mobile menu open: lock the page and hide the sticky bar */
-body.menu-open { overflow: hidden; }
-body.menu-open .mobile-sticky { display: none; }
-
-/* ─────────────────────────────────────────────
-   CLASSIC — look of the first version, used by the tools strip,
-   founder, FAQ, call to action, contact and footer
-───────────────────────────────────────────── */
-.classic { font-family: 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; }
-html.rtl .classic { font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif; }
-.classic .font-display, .classic .section-title { font-family: 'Playfair Display', Georgia, serif; }
-.classic .section-title { font-weight: 500; line-height: 1.06; letter-spacing: -0.025em; }
-.classic .section-title .font-light { font-weight: 400; }
-.classic .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; }
-.classic .rounded-sm { border-radius: 2px; }
-.classic .btn-primary, .classic .btn-ghost {
-  padding: 18px 40px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; border-radius: 2px;
-}
-.classic .btn-primary {
-  font-weight: 600; color: #080808;
-  background: linear-gradient(135deg, #C9A84C 0%, #D4AF37 100%);
-  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25), 0 0 40px rgba(201, 168, 76, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-.classic .btn-primary:hover {
-  background: linear-gradient(135deg, #D4AF37 0%, #F0D060 100%);
-  box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35), 0 0 60px rgba(201, 168, 76, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-}
-.classic .glass-premium {
-  border: 2px solid rgba(201, 168, 76, 0.2);
-  box-shadow: 0 0 80px rgba(201, 168, 76, 0.08), 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-html.rtl .classic .btn-primary, html.rtl .classic .btn-ghost { font-size: 15px; }
-html.rtl .classic .section-label { font-size: 14px; }
-
-@media (max-width: 767px) {
-  section.classic[class*="py-"] { padding-top: 4rem; padding-bottom: 4rem; }
-  .classic .btn-primary, .classic .btn-ghost { padding: 15px 16px; font-size: 13px; letter-spacing: 0.08em; }
-  .classic .section-label { font-size: 12px; letter-spacing: 0.2em; }
 }

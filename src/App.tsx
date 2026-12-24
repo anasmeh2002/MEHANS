@@ -2,7 +2,7 @@ import { LoadingScreen } from './components/layout/LoadingScreen';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { Hero } from './components/sections/Hero';
-import { SystemMotion } from './components/sections/SystemMotion';
+import { DemoVideo } from './components/sections/DemoVideo';
 import { TrustedBy } from './components/sections/TrustedBy';
 import { AIWorkflow } from './components/sections/AIWorkflow';
 import { Services } from './components/sections/Services';
@@ -22,7 +22,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <SystemMotion />
+        <DemoVideo />
         <TrustedBy />
         <AIWorkflow />
         <Services />
