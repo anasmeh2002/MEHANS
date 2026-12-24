@@ -7,8 +7,8 @@ export function LoadingScreen() {
   const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
 
   useEffect(() => {
-    const t1 = setTimeout(() => setPhase('hold'), 700);
-    const t2 = setTimeout(() => setPhase('out'), 2200);
+    const t1 = setTimeout(() => setPhase('hold'), 300);
+    const t2 = setTimeout(() => setPhase('out'), 900);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, []);
 
@@ -18,7 +18,7 @@ export function LoadingScreen() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[100] bg-void flex flex-col items-center justify-center overflow-hidden"
         >
           {/* Fine grid */}
@@ -74,10 +74,10 @@ export function LoadingScreen() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ delay: 0.1, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="text-center"
             >
-              <p className="font-display text-[32px] font-medium tracking-[0.35em] text-stone-100 mb-3">
+              <p className="brand font-display text-[32px] font-medium tracking-[0.35em] text-stone-100 mb-3">
                 {t.loading.text}
               </p>
               <p className="text-[10px] font-semibold tracking-[0.5em] uppercase text-gold-500/60">
@@ -89,14 +89,14 @@ export function LoadingScreen() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
+              transition={{ delay: 0.15, duration: 0.3 }}
               className="flex flex-col items-center gap-4"
             >
               <div className="w-40 h-[2px] bg-stone-800/60 overflow-hidden relative">
                 <motion.div
                   initial={{ scaleX: 0, originX: 0 }}
                   animate={{ scaleX: 1 }}
-                  transition={{ delay: 0.65, duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   className="h-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400"
                 />
               </div>

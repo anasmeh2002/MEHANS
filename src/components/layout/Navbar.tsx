@@ -39,11 +39,11 @@ export function Navbar() {
       <motion.header
         initial={{ y: -95, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1, delay: 2.3, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-600 ${
+        transition={{ duration: 0.6, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-600 ${
           scrolled
-            ? 'bg-void/95 backdrop-blur-2xl border-b border-white/[0.035] py-4'
-            : 'bg-transparent py-6'
+            ? 'bg-void/95 backdrop-blur-2xl border-white/[0.06] py-3 lg:py-4'
+            : 'bg-transparent border-transparent py-4 lg:py-6'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3 lg:gap-10">
@@ -61,7 +61,7 @@ export function Navbar() {
               className="w-8 h-8 object-contain shrink-0"
             />
             <div>
-              <span className="font-display text-[18px] font-medium tracking-[0.2em] text-stone-100 leading-none">
+              <span className="brand font-display text-[18px] font-medium tracking-[0.2em] text-stone-100 leading-none">
                 MEHANS
               </span>
               <div className="text-[8px] font-semibold tracking-[0.3em] uppercase text-gold-500/50 leading-none mt-1 hidden sm:block">
@@ -77,7 +77,7 @@ export function Navbar() {
                 key={l.href}
                 onClick={() => handleNav(l.href)}
                 className="relative text-[12px] font-medium tracking-[0.04em] transition-colors duration-350 group"
-                style={{ color: activeHref === l.href ? '#C9A84C' : '#6b6560' }}
+                style={{ color: activeHref === l.href ? '#C9A84C' : '#b5a99a' }}
               >
                 {t.nav[l.labelKey as keyof typeof t.nav] || l.labelKey}
                 <span className="absolute -bottom-1.5 left-0 h-px bg-gold-500 w-0 group-hover:w-full transition-all duration-400" />
@@ -109,7 +109,7 @@ export function Navbar() {
             <a
               href="tel:+212710891662"
               className="text-[11px] tracking-wide font-medium transition-colors duration-300 no-flip"
-              style={{ color: '#4a453f' }}
+              style={{ color: '#a99e91' }}
             >
               +212 710 891 662
             </a>
@@ -130,7 +130,7 @@ export function Navbar() {
                 <button
                   key={lang.code}
                   onClick={() => setLanguage(lang.code)}
-                  className={`text-[9px] font-semibold tracking-[0.1em] uppercase px-2 py-1.5 transition-all duration-300 rounded-sm min-h-[36px] min-w-[32px] sm:min-w-[36px] ${
+                  className={`text-[12px] font-semibold uppercase px-2 py-1.5 transition-all duration-300 rounded-sm min-h-[36px] min-w-[32px] sm:min-w-[36px] ${
                     language === lang.code
                       ? 'text-void bg-gold-500'
                       : 'text-stone-500 hover:text-stone-300'
@@ -168,7 +168,7 @@ export function Navbar() {
             {/* Grid overlay */}
             <div className="absolute inset-0 grid-bg-fine opacity-50 pointer-events-none" />
 
-            <div className="pt-32 px-10 flex flex-col gap-0 divide-y divide-stone-800/35 relative z-10">
+            <div className="pt-24 px-6 flex flex-col gap-0 divide-y divide-stone-800/35 relative z-10">
               {links.map((l, i) => (
                 <motion.button
                   key={l.href}
@@ -176,7 +176,7 @@ export function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 + 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => handleNav(l.href)}
-                  className="text-left text-[1.65rem] font-display text-stone-400 hover:text-gold-500 transition-colors duration-300 py-7 min-h-[56px]"
+                  className="text-left text-[1.5rem] font-display text-stone-200 hover:text-gold-500 transition-colors duration-300 py-5 min-h-[56px]"
                 >
                   {t.nav[l.labelKey as keyof typeof t.nav] || l.labelKey}
                 </motion.button>
@@ -186,13 +186,13 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.38 }}
-              className="px-10 mt-10 flex flex-col gap-4 relative z-10"
+              className="px-6 mt-8 flex flex-col gap-4 relative z-10"
             >
               <button onClick={() => handleNav('#contact')} className="btn-primary justify-center py-4 text-[11px]">
                 {t.nav.scheduleConsultation}
-                <ArrowRight size={13} />
+                <ArrowRight size={15} className="flip-rtl" />
               </button>
-              <a href="tel:+212710891662" className="text-center text-stone-500 text-sm py-3 hover:text-gold-500 transition-colors duration-250 no-flip">
+              <a href="tel:+212710891662" className="flex items-center justify-center text-stone-300 text-base py-3 hover:text-gold-500 transition-colors duration-250 no-flip">
                 +212 710 891 662
               </a>
             </motion.div>
