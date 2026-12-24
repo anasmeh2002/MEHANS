@@ -18,7 +18,7 @@ export function FAQ() {
   ];
 
   return (
-    <section id="faq" className="classic py-32 lg:py-40 bg-charcoal relative overflow-hidden">
+    <section id="faq" className="py-20 md:py-28 lg:py-32 bg-charcoal relative overflow-hidden">
       {/* Fine grid */}
       <div className="absolute inset-0 grid-bg-fine opacity-50 pointer-events-none" />
 
@@ -26,7 +26,7 @@ export function FAQ() {
         <div className="grid lg:grid-cols-[1fr_1.5fr] gap-18 lg:gap-28">
 
           {/* Left: sticky panel */}
-          <div className="self-start">
+          <div className="lg:sticky lg:top-32 self-start">
             <AnimatedSection delay={0}>
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-8 h-px bg-gold-500" />
@@ -40,7 +40,7 @@ export function FAQ() {
               </h2>
             </AnimatedSection>
             <AnimatedSection delay={0.14}>
-              <p className="text-stone-500 text-[13px] leading-[1.85] mb-12">
+              <p className="text-stone-400 text-[13px] leading-[1.85] mb-12">
                 {t.faq.description}
               </p>
             </AnimatedSection>
@@ -52,10 +52,10 @@ export function FAQ() {
 
                 <div className="h-px w-12 bg-gold-500/50 mb-6" />
 
-                <div className="text-[9px] font-bold tracking-[0.35em] uppercase text-stone-700 mb-5">
+                <div className="text-[11px] font-bold tracking-[0.35em] uppercase text-stone-400 mb-5">
                   {t.faq.sidebarLabel}
                 </div>
-                <p className="text-stone-500 text-[13px] mb-6 leading-[1.75]">
+                <p className="text-stone-400 text-[13px] mb-6 leading-[1.75]">
                   {t.faq.sidebarDesc}
                 </p>
                 <div className="flex flex-col gap-3">
@@ -68,7 +68,7 @@ export function FAQ() {
                   </a>
                   <a
                     href="tel:+212710891662"
-                    className="text-stone-600 hover:text-stone-400 text-[13px] transition-colors duration-200"
+                    className="text-stone-400 hover:text-stone-400 text-[13px] transition-colors duration-200"
                   >
                     <span dir="ltr">+212 710 891 662</span>
                   </a>
@@ -83,9 +83,8 @@ export function FAQ() {
               <AnimatedSection key={i} delay={i * 0.06}>
                 <div className="group">
                   <button
-                    id={`faq-question-${i}`}
                     onClick={() => setOpen(open === i ? null : i)}
-                    className="w-full flex items-start justify-between gap-4 md:gap-8 py-5 md:py-9 text-left min-h-[56px] md:min-h-0"
+                    className="w-full flex items-start justify-between gap-4 md:gap-8 py-7 md:py-9 text-left min-h-[56px] md:min-h-0"
                     aria-expanded={open === i}
                     aria-controls={`faq-answer-${i}`}
                   >
@@ -100,10 +99,10 @@ export function FAQ() {
                         : 'border-stone-700/60 group-hover:border-stone-600'
                     }`}>
                       <Plus size={16} strokeWidth={1.5} className={`md:hidden transition-colors duration-300 ${
-                        open === i ? 'text-gold-500' : 'text-stone-600 group-hover:text-stone-400'
+                        open === i ? 'text-gold-500' : 'text-stone-500 group-hover:text-stone-400'
                       }`} />
                       <Plus size={13} strokeWidth={1.5} className={`hidden md:block transition-colors duration-300 ${
-                        open === i ? 'text-gold-500' : 'text-stone-600 group-hover:text-stone-400'
+                        open === i ? 'text-gold-500' : 'text-stone-500 group-hover:text-stone-400'
                       }`} />
                     </div>
                   </button>
@@ -119,7 +118,7 @@ export function FAQ() {
                         role="region"
                         aria-labelledby={`faq-question-${i}`}
                       >
-                        <p className="pb-7 md:pb-9 text-stone-500 text-[13px] md:text-[13px] leading-[1.85] max-w-xl">
+                        <p className="pb-7 md:pb-9 text-stone-400 text-[13px] md:text-[13px] leading-[1.85] max-w-xl">
                           {faq.answer}
                         </p>
                       </motion.div>

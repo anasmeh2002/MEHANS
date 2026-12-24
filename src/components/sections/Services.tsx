@@ -1,111 +1,142 @@
 import { motion } from 'framer-motion';
-import { LayoutDashboard, KeyRound, Repeat, CalendarCheck, Globe, BookOpen, ArrowRight } from 'lucide-react';
+import {
+  Magnet, Filter, Database, MessageSquare, Phone, Mail,
+  TrendingUp, Calendar, GitBranch, FileText, BarChart3, Bot,
+} from 'lucide-react';
 import { useLanguage } from '../../i18n';
 import { AnimatedSection } from '../ui/AnimatedSection';
 
-const items = [
-  { key: 'crm', Icon: LayoutDashboard },
-  { key: 'portal', Icon: KeyRound },
-  { key: 'follow', Icon: Repeat },
-  { key: 'booking', Icon: CalendarCheck },
-  { key: 'website', Icon: Globe },
-  { key: 'brand', Icon: BookOpen },
+const iconMap = {
+  Magnet, Filter, Database, MessageSquare, Phone, Mail,
+  TrendingUp, Calendar, GitBranch, FileText, BarChart3, Bot,
+};
+
+const serviceKeys = [
+  'leadGen', 'leadQual', 'crm', 'whatsapp', 'appointment', 'sales',
+] as const;
+
+const tagKeys = [
+  'acquisition', 'intelligence', 'operations', 'communication', 'scheduling', 'revenue',
 ] as const;
 
 export function Services() {
   const { t } = useLanguage();
 
-  const services = items.map(({ key, Icon }) => ({
-    Icon,
-    title: t.services[`${key}Title`],
-    description: t.services[`${key}Desc`],
+  const services = serviceKeys.map((key, i) => ({
+    icon: Object.keys(iconMap)[i],
+    title: t.services[`${key}Title` as keyof typeof t.services] || key,
+    description: t.services[`${key}Desc` as keyof typeof t.services] || key,
+    tag: t.services[tagKeys[i]] || tagKeys[i],
   }));
 
   return (
-    <section id="services" className="py-16 lg:py-24 bg-stone-950 relative overflow-hidden">
+    <section id="services" className="py-20 md:py-28 lg:py-36 bg-stone-950 relative overflow-hidden">
       {/* Circuit pattern */}
       <div className="absolute inset-0 circuit-bg opacity-40 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
 
         {/* Header row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 lg:gap-8 mb-6 lg:mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-20 lg:mb-24">
           <div>
+            <AnimatedSection delay={0}>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-8 h-px bg-gold-500" />
+                <span className="section-label">{t.labels.whatWeBuild}</span>
+              </div>
+            </AnimatedSection>
             <AnimatedSection delay={0.08}>
-              <h2 className="section-title title-lg">
-                {t.services.headline1}
+              <h2 className="section-title" style={{ fontSize: 'clamp(2.25rem, 4.2vw, 3.75rem)' }}>
+                {t.services.headline1}<br />
+                <span className="italic font-light text-stone-500">{t.services.headline2}</span>
               </h2>
             </AnimatedSection>
           </div>
           <AnimatedSection delay={0.12}>
-            <p className="text-stone-400 text-[16px] leading-[1.5] max-w-sm lg:text-end">
+            <p className="text-stone-400 text-sm leading-[1.8] max-w-sm lg:text-end">
               {t.services.description}
             </p>
           </AnimatedSection>
         </div>
 
         {/* Service grid - premium cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-stone-300/10 border border-stone-300/10 rounded-lg overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-stone-800/30">
           {services.map((svc, i) => {
-            const { Icon } = svc;
+            const Icon = iconMap[svc.icon as keyof typeof iconMap];
             return (
               <AnimatedSection key={svc.title} delay={i * 0.04}>
                 <motion.div
                   whileHover={{
-                    backgroundColor: 'rgba(28,25,20,1)'
+                    backgroundColor: 'rgba(255,255,255,0.03)',
+                    y: -4
                   }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative bg-stone-950 p-4 md:p-6 h-full flex gap-4 cursor-default
-                    transition-all duration-500 relative overflow-hidden"
+                  className="group relative bg-stone-950 px-7 py-7 md:px-9 md:py-11 h-full md:min-h-[310px] flex flex-col gap-5 md:gap-7 cursor-default
+                    border border-stone-800/50 hover:border-gold-500/25 transition-all duration-500 relative overflow-hidden"
                 >
+                  {/* Corner accent on hover */}
+                  <div className="absolute top-0 left-0 w-12 h-px bg-gold-500/0 group-hover:bg-gold-500/60 transition-all duration-400" />
+                  <div className="absolute top-0 left-0 w-px h-12 bg-gold-500/0 group-hover:bg-gold-500/60 transition-all duration-400" />
+
+                  {/* Number + tag row */}
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold tracking-[0.18em] text-stone-400">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-[11px] font-bold tracking-[0.28em] uppercase text-stone-400 group-hover:text-gold-500/70 transition-colors duration-300">
+                      {svc.tag}
+                    </span>
+                  </div>
 
                   {/* Icon - larger on mobile */}
-                  <div className="flex-shrink-0 pt-0.5">
+                  <div className="w-14 h-14 md:w-14 md:h-14 border border-stone-700/60 group-hover:border-gold-500/35 flex items-center justify-center transition-all duration-500 rounded-sm">
                     {Icon && (
                       <Icon
                         size={22}
                         strokeWidth={1.5}
-                        className="md:hidden text-gold-500 group-hover:text-gold-500 transition-colors duration-500"
+                        className="md:hidden text-stone-500 group-hover:text-gold-500 transition-colors duration-500"
                       />
                     )}
                     {Icon && (
                       <Icon
                         size={20}
                         strokeWidth={1.5}
-                        className="hidden md:block text-gold-500 transition-colors duration-500"
+                        className="hidden md:block text-stone-500 group-hover:text-gold-500 transition-colors duration-500"
                       />
                     )}
                   </div>
 
                   {/* Title + description */}
-                  <div className="flex flex-col gap-0.5 md:gap-2 flex-1">
-                    <h3 className="text-stone-100 font-medium text-[17px] leading-snug group-hover:text-stone-100 transition-colors duration-300">
+                  <div className="flex flex-col gap-3 flex-1">
+                    <h3 className="text-stone-100 font-medium text-[16px] leading-snug md:text-[17px] group-hover:text-stone-100 transition-colors duration-300">
                       {svc.title}
                     </h3>
-                    <p className="text-stone-400 text-[16px] leading-[1.5] group-hover:text-stone-400 transition-colors duration-400">
+                    <p className="text-stone-400 text-[13px] leading-[1.8] font-light group-hover:text-stone-400 transition-colors duration-400">
                       {svc.description}
                     </p>
                   </div>
 
+                  {/* Gold line reveal */}
+                  <div className="h-px bg-stone-800/50 group-hover:bg-gradient-to-r group-hover:from-gold-500/40 group-hover:to-transparent transition-all duration-500 w-full" />
                 </motion.div>
               </AnimatedSection>
             );
           })}
         </div>
 
-        {/* Anything else: made to measure */}
-        <AnimatedSection delay={0.2}>
-          <div className="relative overflow-hidden mt-4 rounded-lg border border-stone-300/10 p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="relative">
-              <h3 className="text-stone-100 font-medium text-[17px] leading-snug">{t.services.customTitle}</h3>
-              <p className="text-stone-400 text-[16px] leading-[1.5] mt-1">{t.services.customDesc}</p>
+        {/* Bottom note */}
+        <AnimatedSection delay={0.45}>
+          <div className="mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 pt-10 border-t border-stone-800/30">
+            <div className="flex items-center gap-3">
+              <div className="w-1.5 h-1.5 rounded-full bg-gold-500" />
+              <p className="text-stone-400 text-[13px]">
+                {t.services.note}
+              </p>
             </div>
             <button
               onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-ghost flex-shrink-0"
+              className="text-gold-500/80 hover:text-gold-500 text-[13px] font-medium tracking-wide flex items-center gap-2 group transition-colors duration-300 flex-shrink-0"
             >
-              {t.services.customCta}
-              <ArrowRight size={14} className="flip-rtl" aria-hidden="true" />
+              {t.services.cta}
+              <span className="group-hover:translate-x-1 transition-transform duration-300 inline-block flip-rtl">→</span>
             </button>
           </div>
         </AnimatedSection>

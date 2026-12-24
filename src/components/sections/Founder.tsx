@@ -20,7 +20,7 @@ export function Founder() {
     <section
       id="founder"
       ref={sectionRef}
-      className="classic py-32 lg:py-44 bg-stone-950 relative overflow-hidden"
+      className="py-32 lg:py-44 bg-stone-950 relative overflow-hidden"
       aria-labelledby="founder-name"
     >
       {/* Ambient gold gradient */}
@@ -50,7 +50,7 @@ export function Founder() {
                 {/* Gold frame */}
                 <div className="relative p-[1px] rounded-2xl bg-gradient-to-br from-gold-500/40 via-gold-500/10 to-gold-500/30">
                   {/* Portrait image */}
-                  <div className="relative overflow-hidden rounded-2xl w-[min(320px,80vw)] h-[420px] lg:w-[360px] lg:h-[470px]">
+                  <div className="relative overflow-hidden rounded-2xl w-[320px] h-[420px] lg:w-[360px] lg:h-[470px]">
                     <img
                       src="/images/founder/WhatsApp_Image_2026-07-12_at_12.32.55.jpeg"
                       alt={t.founder.imageAlt}
@@ -81,13 +81,13 @@ export function Founder() {
           </motion.div>
 
           {/* Copy */}
-          <div className="order-1 lg:order-2 text-center lg:text-start">
+          <div className="order-1 lg:order-2 text-center lg:text-left">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-[10px] font-bold tracking-[0.35em] uppercase text-gold-500 mb-5"
+              className="text-[11px] font-bold tracking-[0.35em] uppercase text-gold-500 mb-5"
             >
               {t.founder.eyebrow}
             </motion.p>
@@ -132,7 +132,7 @@ export function Founder() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.28 }}
-              className="text-stone-600 italic text-sm mb-12 border-s-2 border-gold-500/30 ps-4 text-start max-w-xs mx-auto lg:mx-0"
+              className="text-stone-500 italic text-sm mb-12 border-s-2 border-gold-500/30 pl-4 text-left max-w-xs mx-auto lg:mx-0"
             >
               — {t.founder.signature}
             </motion.p>
