@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { LoadingScreen } from './components/layout/LoadingScreen';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -15,6 +16,11 @@ import { MobileStickyCTA } from './components/ui/MobileStickyCTA';
 import { CursorGlow } from './components/ui/CursorGlow';
 
 export default function App() {
+  // links from the other pages, e.g. /fr#contact
+  useEffect(() => {
+    if (/^#\w+$/.test(window.location.hash)) document.querySelector(window.location.hash)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   return (
     <>
       <CursorGlow />
