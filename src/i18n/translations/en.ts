@@ -1,7 +1,7 @@
 export const en = {
   meta: {
-    title: 'MEHANS — Sales Automation for Real Estate Agencies',
-    description: 'MEHANS helps real estate agencies capture, qualify, follow up with, and book appointments from their leads — automatically.',
+    title: 'MEHANS | Real Estate Sales Automation & CRM in Morocco',
+    description: 'MEHANS builds custom sales systems for real estate agencies in Morocco: lead capture, WhatsApp follow-up, CRM and automatic viewing bookings.',
   },
 
   nav: {
