@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
 
-# Block nothing - all pages are indexable
-Disallow:
-
-# Sitemap
-Sitemap: https://mehans.space/sitemap.xml
+Sitemap: https://www.mehans.space/sitemap.xml
