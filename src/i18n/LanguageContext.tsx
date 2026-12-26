@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { translations, Language, Translation } from './translations';
+import { HOME, Page, alternates } from '../seo/pages';
 
 interface LanguageContextType {
   language: Language;
@@ -12,21 +13,22 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 const STORAGE_KEY = 'mehans_language';
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en');
+export function LanguageProvider({ children, page }: { children: ReactNode; page: Page }) {
+  // /fr and /ar say which language to show; only "/" follows ?lang= or the saved choice
+  const [language, setLanguageState] = useState<Language>(page.lang);
 
   useEffect(() => {
-    // ?lang=fr in the URL (used by the hreflang tags) wins over the saved choice
+    if (page.path !== '/') return;
     const fromUrl = new URLSearchParams(window.location.search).get('lang');
     const stored = (fromUrl && fromUrl in translations ? fromUrl : localStorage.getItem(STORAGE_KEY)) as Language | null;
     if (stored && translations[stored]) {
       setLanguageState(stored);
     }
-  }, []);
+  }, [page]);
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = translations[language].meta.title;
+    document.title = page.guide ? page.title : translations[language].meta.title;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
 
     if (language === 'ar') {
@@ -34,11 +36,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } else {
       document.documentElement.classList.remove('rtl');
     }
-  }, [language]);
+  }, [language, page]);
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
     localStorage.setItem(STORAGE_KEY, lang);
+    if (page.guide) {
+      window.location.href = alternates(page).find((p) => p.lang === lang)?.path ?? HOME[lang];
+      return;
+    }
+    setLanguageState(lang);
+    window.history.replaceState(null, '', HOME[lang]);
   };
 
   const value: LanguageContextType = {
