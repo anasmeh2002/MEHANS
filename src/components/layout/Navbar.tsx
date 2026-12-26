@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../i18n';
+import { HOME } from '../../seo/pages';
 
 const links = [
   { labelKey: 'services', href: '#services' },
@@ -16,7 +17,7 @@ const languages = [
   { code: 'ar', label: 'AR' },
 ] as const;
 
-export function Navbar() {
+export function Navbar({ introDelay = 2.3 }: { introDelay?: number }) {
   const { t, language, setLanguage } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -31,7 +32,9 @@ export function Navbar() {
   const handleNav = (href: string) => {
     setMobileOpen(false);
     setActiveHref(href);
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    const target = document.querySelector(href);
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    else window.location.href = HOME[language] + href;
   };
 
   return (
@@ -39,14 +42,14 @@ export function Navbar() {
       <motion.header
         initial={{ y: -95, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1, delay: 2.3, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 1, delay: introDelay, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-600 ${
           scrolled
             ? 'bg-void/95 backdrop-blur-2xl border-b border-white/[0.035] py-4'
             : 'bg-transparent border-b border-transparent py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3 lg:gap-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3 lg:gap-6">
 
           {/* Logo */}
           <button
@@ -64,19 +67,19 @@ export function Navbar() {
               <span className="font-display text-[18px] font-medium tracking-[0.2em] text-stone-100 leading-none">
                 MEHANS
               </span>
-              <div className="text-[8px] font-semibold tracking-[0.3em] uppercase text-gold-500/80 leading-none mt-1 hidden sm:block">
+              <div className="text-[8px] font-semibold tracking-[0.3em] uppercase text-gold-500/80 leading-none mt-1 hidden sm:block lg:hidden xl:block">
                 {t.loading.tagline}
               </div>
             </div>
           </button>
 
           {/* Desktop links */}
-          <nav className="hidden lg:flex items-center gap-9 flex-1 justify-center">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 flex-1 justify-center">
             {links.map((l) => (
               <button
                 key={l.href}
                 onClick={() => handleNav(l.href)}
-                className="relative text-[12px] font-medium tracking-[0.04em] transition-colors duration-350 group"
+                className="relative whitespace-nowrap text-[12px] font-medium tracking-[0.04em] transition-colors duration-350 group"
                 style={{ color: activeHref === l.href ? '#C9A84C' : '#a8a29e' }}
               >
                 {t.nav[l.labelKey as keyof typeof t.nav] || l.labelKey}
@@ -86,7 +89,7 @@ export function Navbar() {
           </nav>
 
           {/* Desktop CTA + Language Switcher */}
-          <div className="hidden lg:flex items-center gap-6 flex-shrink-0">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-5 flex-shrink-0">
             {/* Language Switcher */}
             <div className="flex items-center gap-1.5 border border-stone-800/50 px-2 py-1.5 rounded-sm">
               {languages.map((lang) => (
@@ -108,14 +111,14 @@ export function Navbar() {
 
             <a
               href="tel:+212710891662"
-              className="text-[11px] tracking-wide font-medium transition-colors duration-300"
+              className="hidden xl:block whitespace-nowrap text-[11px] tracking-wide font-medium transition-colors duration-300"
               style={{ color: '#a8a29e' }}
             >
               <span dir="ltr">+212 710 891 662</span>
             </a>
             <button
               onClick={() => handleNav('#contact')}
-              className="btn-primary py-3 px-6 text-[11px] group"
+              className="btn-primary whitespace-nowrap py-3 px-4 xl:px-5 text-[11px] group"
             >
               {t.nav.scheduleConsultation}
               <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform duration-200 flip-rtl" />
