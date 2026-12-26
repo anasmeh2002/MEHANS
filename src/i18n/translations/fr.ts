@@ -1,8 +1,8 @@
 export const fr = {
   // Meta
   meta: {
-    title: 'MEHANS — Automatisation des ventes pour l’immobilier',
-    description: 'MEHANS aide les agences immobilières à capter, qualifier et relancer leurs prospects, puis à prendre les rendez-vous — automatiquement.',
+    title: 'MEHANS | Automatisation et CRM pour agences immobilières au Maroc',
+    description: 'MEHANS crée des systèmes sur mesure pour les agences immobilières au Maroc : capture des prospects, relance WhatsApp, CRM et réservation des visites.',
   },
 
   // Navigation

@@ -1,13 +1,6 @@
-import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.tsx';
-import { LanguageProvider } from './i18n';
+import { Root } from './Root';
+import { findPage } from './seo/pages';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <LanguageProvider>
-      <App />
-    </LanguageProvider>
-  </StrictMode>
-);
+createRoot(document.getElementById('root')!).render(<Root page={findPage(window.location.pathname)} />);

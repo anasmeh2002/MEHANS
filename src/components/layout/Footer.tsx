@@ -1,10 +1,12 @@
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, Facebook } from 'lucide-react';
 import { useLanguage } from '../../i18n';
+import { HOME, SOCIAL } from '../../seo/pages';
+import { guides } from '../../seo/guides';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { AnimatedSection } from '../ui/AnimatedSection';
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const NAV = [
     { label: t.nav.services, href: '#services' },
@@ -13,7 +15,13 @@ export function Footer() {
     { label: t.nav.scheduleConsultation, href: '#contact' },
   ];
 
-  const go = (href: string) => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+  const go = (href: string) => {
+    const target = document.querySelector(href);
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    else window.location.href = HOME[language] + href;
+  };
+
+  const topics = guides.filter((g) => g.lang === language);
 
   return (
     <footer className="bg-void border-t border-stone-800/20 pt-16 pb-8 relative">
@@ -37,6 +45,17 @@ export function Footer() {
             <p className="text-stone-400 text-[14px] leading-relaxed">
               {t.footer.tagline}
             </p>
+            <div className="flex gap-3 mt-5">
+              {[
+                { href: SOCIAL.instagram, label: 'Instagram', Icon: Instagram },
+                { href: SOCIAL.facebook, label: 'Facebook', Icon: Facebook },
+              ].map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer me" aria-label={`MEHANS ${label}`}
+                  className="w-11 h-11 flex items-center justify-center border border-stone-800 text-stone-400 hover:text-gold-500 hover:border-gold-500/50 transition-colors duration-300">
+                  <Icon size={18} strokeWidth={1.5} />
+                </a>
+              ))}
+            </div>
           </AnimatedSection>
 
           {/* Quick links */}
@@ -50,6 +69,15 @@ export function Footer() {
                 </button>
               ))}
             </div>
+            {topics.length > 0 && (
+              <ul className="flex flex-col gap-3 mt-5">
+                {topics.map((g) => (
+                  <li key={g.path}>
+                    <a href={g.path} className="text-stone-400 hover:text-gold-500 text-[14px] transition-colors duration-300">{g.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </AnimatedSection>
 
           {/* Contact */}
@@ -79,6 +107,11 @@ export function Footer() {
         {/* Bottom bar */}
         <div>
           <div className="flex flex-col items-center gap-4">
+            <nav className="flex gap-5 text-[13px] text-stone-400" aria-label="Languages">
+              <a href="/" hrefLang="en" className="hover:text-gold-500">English</a>
+              <a href="/fr" hrefLang="fr" className="hover:text-gold-500">Français</a>
+              <a href="/ar" hrefLang="ar" className="hover:text-gold-500">العربية</a>
+            </nav>
             <p className="text-stone-400 text-[11px]">{t.footer.copyright}</p>
           </div>
         </div>

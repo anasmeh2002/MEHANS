@@ -137,7 +137,7 @@ export function Hero() {
         <div
           className="absolute inset-0 bg-cover bg-center will-change-transform"
           style={{
-            backgroundImage: `url(/assets/images/hero/hero-${window.innerWidth < 768 ? 800 : 1920}.webp)`,
+            backgroundImage: `url(/assets/images/hero/hero-${typeof window !== 'undefined' && window.innerWidth < 768 ? 800 : 1920}.webp)`,
             transform: `scale(1.1) translate(${imgTranslate.x * 0.08}px, ${imgTranslate.y * 0.05}px)`,
             transition: 'transform 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
           }}
