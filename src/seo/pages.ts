@@ -7,6 +7,8 @@ export const SOCIAL = {
   instagram: 'https://www.instagram.com/mehans.space/',
   facebook: 'https://www.facebook.com/mehans.space/',
 };
+// The founder's own profile, so it describes the person and not the company
+export const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/anasmehdaoui/';
 export const HOME: Record<Language, string> = { en: '/', fr: '/fr', ar: '/ar' };
 
 export interface Page {
@@ -59,7 +61,7 @@ function schema(page: Page) {
       telephone: '+212710891662',
       address: { '@type': 'PostalAddress', streetAddress: 'Mahaj Riad', addressLocality: 'Rabat', addressCountry: 'MA' },
       areaServed: { '@type': 'Country', name: 'Morocco' },
-      founder: { '@type': 'Person', name: 'Anas Mehdaoui', jobTitle: t.founder.role },
+      founder: { '@type': 'Person', name: 'Anas Mehdaoui', jobTitle: t.founder.role, sameAs: [FOUNDER_LINKEDIN] },
       sameAs: Object.values(SOCIAL),
       contactPoint: {
         '@type': 'ContactPoint',

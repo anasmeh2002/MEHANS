@@ -1,6 +1,6 @@
-import { Mail, Phone, MapPin, Instagram, Facebook } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin } from 'lucide-react';
 import { useLanguage } from '../../i18n';
-import { HOME, SOCIAL } from '../../seo/pages';
+import { FOUNDER_LINKEDIN, HOME, SOCIAL } from '../../seo/pages';
 import { guides } from '../../seo/guides';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { AnimatedSection } from '../ui/AnimatedSection';
@@ -49,6 +49,7 @@ export function Footer() {
               {[
                 { href: SOCIAL.instagram, label: 'Instagram', Icon: Instagram },
                 { href: SOCIAL.facebook, label: 'Facebook', Icon: Facebook },
+                { href: FOUNDER_LINKEDIN, label: 'LinkedIn', Icon: Linkedin },
               ].map(({ href, label, Icon }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer me" aria-label={`MEHANS ${label}`}
                   className="w-11 h-11 flex items-center justify-center border border-stone-800 text-stone-400 hover:text-gold-500 hover:border-gold-500/50 transition-colors duration-300">
