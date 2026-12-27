@@ -6,6 +6,7 @@ export const SITE = 'https://www.mehans.space';
 export const SOCIAL = {
   instagram: 'https://www.instagram.com/mehans.space/',
   facebook: 'https://www.facebook.com/mehans.space/',
+  linkedin: 'https://www.linkedin.com/company/mehans/',
 };
 // The founder's own profile, so it describes the person and not the company
 export const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/anasmehdaoui/';
