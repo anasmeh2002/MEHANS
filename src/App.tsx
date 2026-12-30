@@ -7,6 +7,7 @@ import { DemoVideo } from './components/sections/DemoVideo';
 import { TrustedBy } from './components/sections/TrustedBy';
 import { AIWorkflow } from './components/sections/AIWorkflow';
 import { Services } from './components/sections/Services';
+import { WebSeo } from './components/sections/WebSeo';
 import { Process } from './components/sections/Process';
 import { Founder } from './components/sections/Founder';
 import { FAQ } from './components/sections/FAQ';
@@ -32,6 +33,7 @@ export default function App() {
         <TrustedBy />
         <AIWorkflow />
         <Services />
+        <WebSeo />
         <Process />
         <Founder />
         <FAQ />

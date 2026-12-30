@@ -245,4 +245,92 @@ export const guides: Guide[] = [
       { q: 'بأي لغات يرد النظام؟', a: 'تُعدّ الردود حسب عملائك، مثلاً بالعربية والفرنسية.' },
     ],
   },
+  {
+    key: 'website',
+    lang: 'fr',
+    path: '/fr/site-web-seo-agence-immobiliere',
+    title: 'Site web et SEO pour agence immobilière au Maroc | MEHANS',
+    description: 'Création de site web immobilier et référencement Google au Maroc : fiches de biens, bouton WhatsApp, CRM, pages par ville et fiche Google Business.',
+    label: 'Site web et SEO immobilier au Maroc',
+    h1: 'Site web et SEO pour votre agence immobilière',
+    intro: 'Avant d’appeler, un acheteur regarde souvent vos biens, vos photos et votre présence sur Google. Un site clair le rassure. Un site bien référencé l’aide à vous trouver. Et un site relié à votre CRM évite que sa demande se perde.',
+    sections: [
+      {
+        h: 'Ce que contient le site',
+        list: [
+          'Une fiche par bien : photos, prix, surface, quartier et disponibilité.',
+          'Un bouton WhatsApp et un formulaire sur chaque fiche.',
+          'Une présentation de l’agence, de l’équipe et des zones couvertes.',
+          'Un affichage pensé d’abord pour le téléphone.',
+          'Une version en arabe, en français ou en anglais selon vos clients.',
+        ],
+      },
+      {
+        h: 'Ce que nous faisons pour Google',
+        list: [
+          'Des pages pour les villes, quartiers et types de biens que vos clients recherchent.',
+          'Des titres, des descriptions et une structure que Google comprend.',
+          'La vitesse, le plan du site et l’indexation dans Search Console.',
+          'La fiche Google Business : adresse, horaires, photos et réponses aux avis.',
+        ],
+      },
+      {
+        h: 'Chaque demande arrive au bon endroit',
+        p: 'Un formulaire qui part vers une boîte mail peu consultée fait perdre des clients. Nous relions le site à WhatsApp et à votre CRM : la demande est enregistrée, le prospect reçoit une réponse et votre agent est prévenu.',
+      },
+      {
+        h: 'Ce que nous ne promettons pas',
+        p: 'Personne ne peut garantir la première place sur Google. Le référencement se construit avec le temps et dépend aussi de la concurrence dans votre ville. Nous vous montrons les progrès dans Search Console.',
+      },
+    ],
+    faq: [
+      { q: 'Nous avons déjà un site. Faut-il le refaire ?', a: 'Pas forcément. Nous l’analysons d’abord. S’il est sain, nous l’améliorons et nous le relions à WhatsApp et à votre CRM.' },
+      { q: 'Quand verra-t-on des résultats sur Google ?', a: 'Cela dépend de votre ville, de la concurrence et de l’état du site. Le référencement se mesure en mois, pas en jours.' },
+      { q: 'Pouvons-nous ajouter nos biens nous-mêmes ?', a: 'Oui. Nous prévoyons avec vous une façon simple d’ajouter et de retirer un bien.' },
+    ],
+  },
+  {
+    key: 'website',
+    lang: 'ar',
+    path: '/ar/real-estate-website-seo',
+    title: 'موقع إلكتروني وSEO للوكالات العقارية في المغرب | MEHANS ميهانس',
+    description: 'إنشاء موقع عقاري وتحسين ظهوره في Google بالمغرب: صفحات العقارات، زر واتساب، الربط مع CRM، صفحات المدن وملف Google Business.',
+    label: 'موقع وSEO للوكالات العقارية',
+    h1: 'موقع إلكتروني وSEO لوكالتك العقارية',
+    intro: 'قبل أن يتصل بك، غالباً ما ينظر المشتري إلى عقاراتك وصورك وحضورك في Google. الموقع الواضح يمنحه الثقة، والموقع المهيأ للبحث يساعده على إيجادك، والموقع المرتبط بنظام CRM يمنع ضياع طلبه.',
+    sections: [
+      {
+        h: 'ماذا يتضمن الموقع؟',
+        list: [
+          'صفحة لكل عقار: الصور والسعر والمساحة والحي والتوفر.',
+          'زر واتساب ونموذج طلب في كل صفحة عقار.',
+          'تعريف بالوكالة والفريق والمناطق التي تعملون فيها.',
+          'تصميم مخصص للهاتف أولاً.',
+          'نسخة بالعربية أو الفرنسية أو الإنجليزية حسب عملائك.',
+        ],
+      },
+      {
+        h: 'ماذا نفعل من أجل Google؟',
+        list: [
+          'صفحات للمدن والأحياء وأنواع العقارات التي يبحث عنها عملاؤك.',
+          'عناوين وأوصاف وبنية يفهمها Google.',
+          'السرعة وخريطة الموقع والفهرسة في Search Console.',
+          'ملف Google Business: العنوان وأوقات العمل والصور والرد على التقييمات.',
+        ],
+      },
+      {
+        h: 'كل طلب يصل إلى المكان الصحيح',
+        p: 'النموذج الذي يُرسل إلى بريد لا يراجعه أحد يضيّع العملاء. نربط الموقع بواتساب ونظام CRM: يُسجَّل الطلب، ويصل الرد إلى العميل، ويُشعَر الوكيل المعني.',
+      },
+      {
+        h: 'ما الذي لا نعد به؟',
+        p: 'لا أحد يستطيع ضمان المرتبة الأولى في Google. يُبنى الظهور مع الوقت ويتأثر أيضاً بالمنافسة في مدينتك. ونعرض لك التقدم في Search Console.',
+      },
+    ],
+    faq: [
+      { q: 'لدينا موقع بالفعل. هل يجب إعادة بنائه؟', a: 'ليس بالضرورة. نحلله أولاً، وإذا كان سليماً نحسّنه ونربطه بواتساب ونظام CRM.' },
+      { q: 'متى تظهر النتائج في Google؟', a: 'يعتمد ذلك على مدينتك والمنافسة وحالة الموقع. يُقاس تحسين الظهور بالأشهر لا بالأيام.' },
+      { q: 'هل يمكننا إضافة العقارات بأنفسنا؟', a: 'نعم. نتفق معك على طريقة بسيطة لإضافة العقارات وحذفها.' },
+    ],
+  },
 ];
