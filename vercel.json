@@ -3,6 +3,26 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/services/ai-lead-qualification",
+      "destination": "/fr/automatisation-agence-immobiliere-maroc",
+      "permanent": true
+    },
+    {
+      "source": "/services/lead-capture-automation",
+      "destination": "/fr/automatisation-agence-immobiliere-maroc",
+      "permanent": true
+    },
+    {
+      "source": "/services/real-estate-crm",
+      "destination": "/fr/crm-immobilier-maroc",
+      "permanent": true
+    },
+    {
+      "source": "/services/whatsapp-automation",
+      "destination": "/fr/whatsapp-agence-immobiliere",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {
