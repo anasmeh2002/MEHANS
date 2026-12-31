@@ -333,4 +333,230 @@ export const guides: Guide[] = [
       { q: 'هل يمكننا إضافة العقارات بأنفسنا؟', a: 'نعم. نتفق معك على طريقة بسيطة لإضافة العقارات وحذفها.' },
     ],
   },
+  {
+    key: 'clients',
+    lang: 'fr',
+    path: '/fr/trouver-clients-agence-immobiliere-maroc',
+    title: 'Trouver des clients en agence immobilière au Maroc | MEHANS',
+    description: 'Les canaux pour trouver des acheteurs et des vendeurs au Maroc, et comment ne plus perdre les demandes que votre agence reçoit déjà.',
+    label: 'Trouver des clients immobiliers',
+    h1: 'Comment une agence immobilière peut trouver des clients au Maroc',
+    intro: 'Avant de dépenser plus en publicité, regardez ce que deviennent les demandes que vous recevez déjà. Ensuite, choisissez un ou deux canaux et suivez leurs résultats.',
+    sections: [
+      {
+        h: 'D’abord, ne pas perdre les demandes existantes',
+        p: 'Notez pendant une semaine chaque appel et chaque message : d’où il vient, quand on a répondu et ce qu’il est devenu. Vous verrez où les prospects disparaissent.',
+      },
+      {
+        h: 'Les canaux à tester',
+        list: [
+          'Les annonces sur les portails immobiliers, avec de vraies photos et un prix clair.',
+          'La fiche Google Business : adresse, horaires, photos et avis.',
+          'Instagram et Facebook : visites filmées et biens disponibles.',
+          'La recommandation : redemandez à vos anciens clients.',
+          'La publicité payante, une fois que la réponse et le suivi fonctionnent.',
+        ],
+      },
+      {
+        h: 'Mesurer chaque canal',
+        p: 'Pour chaque canal, comptez les demandes, les visites et les ventes. Un canal qui apporte beaucoup de messages mais aucune visite mérite d’être revu.',
+      },
+      {
+        h: 'Attirer aussi des vendeurs',
+        p: 'Proposez une estimation, montrez comment vous présentez un bien et expliquez vos étapes. Un propriétaire choisit l’agence qui lui paraît organisée.',
+      },
+    ],
+    faq: [
+      { q: 'Faut-il faire de la publicité tout de suite ?', a: 'Pas avant de répondre vite et de relancer. Sinon, une partie du budget part avec les demandes restées sans réponse.' },
+      { q: 'MEHANS garantit-il un nombre de clients ?', a: 'Non. Nous organisons la réception, la réponse et le suivi des demandes. Le résultat dépend aussi de vos biens, de vos prix et de votre ville.' },
+    ],
+  },
+  {
+    key: 'clients',
+    lang: 'ar',
+    path: '/ar/how-to-find-real-estate-clients',
+    title: 'كيف تجد الوكالة العقارية زبناء في المغرب | MEHANS ميهانس',
+    description: 'قنوات جلب المشترين والبائعين في المغرب، وكيف تتوقف عن إضاعة الطلبات التي تصل إلى وكالتك أصلاً.',
+    label: 'كيف تجد زبناء العقار',
+    h1: 'كيف تجد الوكالة العقارية زبناء في المغرب؟',
+    intro: 'قبل أن تزيد في ميزانية الإعلانات، انظر إلى مصير الطلبات التي تصلك الآن. بعدها اختر قناة أو قناتين وتابع نتائجهما.',
+    sections: [
+      {
+        h: 'أولاً: لا تضيّع الطلبات الموجودة',
+        p: 'سجّل لمدة أسبوع كل اتصال ورسالة: من أين جاءت، ومتى تم الرد، وماذا حدث بعدها. ستعرف أين يختفي العملاء.',
+      },
+      {
+        h: 'قنوات يمكن تجربتها',
+        list: [
+          'الإعلانات في المواقع العقارية بصور حقيقية وسعر واضح.',
+          'ملف Google Business: العنوان وأوقات العمل والصور والتقييمات.',
+          'إنستغرام وفيسبوك: زيارات مصورة والعقارات المتوفرة.',
+          'التوصية: تواصل من جديد مع زبنائك السابقين.',
+          'الإعلانات المدفوعة بعد أن يصبح الرد والمتابعة منظمين.',
+        ],
+      },
+      {
+        h: 'قِس كل قناة',
+        p: 'احسب لكل قناة عدد الطلبات والزيارات والمبيعات. القناة التي تأتي برسائل كثيرة دون زيارات تحتاج إلى مراجعة.',
+      },
+      {
+        h: 'اجذب البائعين أيضاً',
+        p: 'اعرض تقديراً للعقار، وبيّن كيف تقدمه للمشترين، واشرح مراحل عملك. المالك يختار الوكالة التي تبدو منظمة.',
+      },
+    ],
+    faq: [
+      { q: 'هل يجب البدء بالإعلانات فوراً؟', a: 'ليس قبل أن يصبح الرد سريعاً والمتابعة منظمة، وإلا ضاع جزء من الميزانية مع الطلبات التي لا يرد عليها أحد.' },
+      { q: 'هل تضمن MEHANS عدداً من الزبناء؟', a: 'لا. نحن ننظم استقبال الطلبات والرد عليها ومتابعتها، والنتيجة تتعلق أيضاً بعقاراتك وأسعارك ومدينتك.' },
+    ],
+  },
+  {
+    key: 'followup',
+    lang: 'fr',
+    path: '/fr/relance-prospects-immobiliers',
+    title: 'Relance des prospects immobiliers : méthode simple | MEHANS',
+    description: 'Quand relancer un prospect immobilier, quoi lui écrire et comment organiser le suivi pour n’oublier personne.',
+    label: 'Relancer les prospects immobiliers',
+    h1: 'Relancer les prospects immobiliers sans les harceler',
+    intro: 'Beaucoup d’acheteurs ne décident pas au premier échange. Une relance courte et utile garde le contact jusqu’au bon moment.',
+    sections: [
+      {
+        h: 'Un rythme pour commencer',
+        list: [
+          'Le jour même : répondre et poser les questions essentielles.',
+          'Le lendemain : proposer un créneau de visite.',
+          'Après la visite : demander un avis précis.',
+          'La semaine suivante : proposer un bien proche de sa demande.',
+          'Ensuite : espacer, et arrêter si la personne le demande.',
+        ],
+      },
+      {
+        h: 'Exemple de message',
+        p: '« Bonjour, vous cherchiez un appartement à Agdal. Un bien correspondant vient d’être proposé. Souhaitez-vous les photos ? » Adaptez le quartier et le bien à chaque personne.',
+      },
+      {
+        h: 'Organiser le suivi',
+        p: 'Chaque prospect doit avoir une prochaine action et une date. Un tableau suffit au début ; un CRM devient utile quand plusieurs agents suivent les mêmes demandes.',
+      },
+      {
+        h: 'Ce qu’on automatise',
+        p: 'Les rappels à l’agent, la confirmation et le rappel de visite peuvent être automatiques. La négociation reste humaine.',
+      },
+    ],
+    faq: [
+      { q: 'Combien de relances envoyer ?', a: 'Il n’y a pas de chiffre universel. Tant que le message est utile et que la personne ne demande pas d’arrêter, on peut garder le contact en espaçant.' },
+      { q: 'Peut-on relancer sur WhatsApp ?', a: 'Oui, avec l’accord du client et en respectant les règles de WhatsApp pour les messages envoyés par une entreprise.' },
+    ],
+  },
+  {
+    key: 'followup',
+    lang: 'ar',
+    path: '/ar/real-estate-lead-follow-up',
+    title: 'متابعة العملاء العقاريين: طريقة بسيطة | MEHANS ميهانس',
+    description: 'متى تعاود التواصل مع العميل العقاري، وماذا تكتب له، وكيف تنظم المتابعة حتى لا تنسى أحداً.',
+    label: 'متابعة العملاء العقاريين',
+    h1: 'متابعة العملاء العقاريين دون إزعاج',
+    intro: 'كثير من المشترين لا يقررون من أول تواصل. رسالة متابعة قصيرة ومفيدة تحافظ على العلاقة إلى أن يحين الوقت.',
+    sections: [
+      {
+        h: 'إيقاع للبداية',
+        list: [
+          'في اليوم نفسه: الرد وطرح الأسئلة الأساسية.',
+          'في اليوم التالي: اقتراح موعد للزيارة.',
+          'بعد الزيارة: طلب رأي محدد.',
+          'في الأسبوع التالي: اقتراح عقار قريب من طلبه.',
+          'بعد ذلك: تباعد الرسائل، والتوقف إذا طلب ذلك.',
+        ],
+      },
+      {
+        h: 'مثال رسالة',
+        p: '«السلام عليكم، كنتم تبحثون عن شقة في أكدال. توفر الآن عقار يناسب طلبكم، هل أرسل لكم الصور؟» غيّر الحي والعقار حسب كل شخص.',
+      },
+      {
+        h: 'تنظيم المتابعة',
+        p: 'لكل عميل خطوة قادمة وتاريخ. يكفي جدول في البداية، ويصبح نظام CRM مفيداً عندما يتابع عدة وكلاء الطلبات نفسها.',
+      },
+      {
+        h: 'ما الذي يمكن أتمتته؟',
+        p: 'تذكير الوكيل وتأكيد الزيارة والتذكير بها يمكن أن تكون آلية. أما التفاوض فيبقى بين الناس.',
+      },
+    ],
+    faq: [
+      { q: 'كم رسالة متابعة أرسل؟', a: 'لا يوجد رقم واحد يصلح للجميع. ما دامت الرسالة مفيدة ولم يطلب العميل التوقف، يمكن الإبقاء على التواصل مع تباعد الرسائل.' },
+      { q: 'هل يمكن المتابعة عبر واتساب؟', a: 'نعم، بموافقة العميل ومع احترام قواعد واتساب لرسائل الشركات.' },
+    ],
+  },
+  {
+    key: 'developers',
+    lang: 'fr',
+    path: '/fr/gestion-leads-promoteur-immobilier',
+    title: 'Promoteur immobilier au Maroc : gérer les demandes | MEHANS',
+    description: 'Comment un promoteur immobilier peut centraliser les demandes d’un projet, les qualifier et suivre visites et réservations.',
+    label: 'Gestion des demandes pour promoteurs',
+    h1: 'Promoteurs immobiliers : gérer les demandes d’un projet',
+    intro: 'Au lancement d’un projet, les demandes arrivent en même temps par les annonces, le téléphone, WhatsApp et le bureau de vente. Sans organisation, certaines ne sont jamais rappelées.',
+    sections: [
+      {
+        h: 'Un seul point d’entrée',
+        list: [
+          'Chaque demande est enregistrée avec sa source.',
+          'Le projet et la typologie souhaitée sont notés.',
+          'Un commercial est désigné.',
+          'La prochaine action a une date.',
+        ],
+      },
+      {
+        h: 'Qualifier avant la visite',
+        p: 'Quelques questions suffisent : budget, surface, délai et mode de financement. Le commercial prépare la bonne proposition.',
+      },
+      {
+        h: 'Suivre jusqu’à la réservation',
+        p: 'Demande, contact, visite, option, réservation : voir le nombre de prospects à chaque étape montre où le projet bloque.',
+      },
+      {
+        h: 'Les résidents à l’étranger',
+        p: 'Prévoyez des réponses hors des heures de bureau, des photos, des vidéos et une visite à distance. Pensez aussi à la loi 09-08 pour les données personnelles.',
+      },
+    ],
+    faq: [
+      { q: 'Faut-il remplacer notre logiciel de gestion ?', a: 'Pas forcément. Le suivi des demandes peut fonctionner à côté et lui être relié quand c’est possible.' },
+      { q: 'Plusieurs projets peuvent-ils être suivis ?', a: 'Oui. Chaque demande est rattachée à un projet et à un commercial.' },
+    ],
+  },
+  {
+    key: 'developers',
+    lang: 'ar',
+    path: '/ar/property-developer-leads',
+    title: 'المنعش العقاري: تدبير طلبات المشاريع | MEHANS ميهانس',
+    description: 'كيف يجمع المنعش العقاري طلبات المشروع في مكان واحد ويؤهلها ويتابع الزيارات والحجوزات.',
+    label: 'تدبير الطلبات للمنعشين العقاريين',
+    h1: 'المنعشون العقاريون: تدبير طلبات المشروع',
+    intro: 'عند إطلاق مشروع تصل الطلبات في وقت واحد من الإعلانات والهاتف وواتساب ومكتب البيع. ومن دون تنظيم يبقى بعضها بلا رد.',
+    sections: [
+      {
+        h: 'مدخل واحد للطلبات',
+        list: [
+          'يُسجَّل كل طلب مع مصدره.',
+          'يُحدَّد المشروع ونوع الشقة المطلوبة.',
+          'يُعيَّن مسؤول تجاري.',
+          'تكون للخطوة القادمة تاريخ.',
+        ],
+      },
+      {
+        h: 'التأهيل قبل الزيارة',
+        p: 'تكفي أسئلة قليلة: الميزانية والمساحة وموعد الشراء وطريقة التمويل، ليحضّر المسؤول العرض المناسب.',
+      },
+      {
+        h: 'المتابعة حتى الحجز',
+        p: 'طلب ثم تواصل ثم زيارة ثم خيار ثم حجز: رؤية عدد العملاء في كل مرحلة تبين أين يتعطل المشروع.',
+      },
+      {
+        h: 'مغاربة العالم',
+        p: 'وفّر ردوداً خارج أوقات العمل وصوراً وفيديوهات وزيارة عن بعد، واحترم القانون 09-08 في حماية المعطيات الشخصية.',
+      },
+    ],
+    faq: [
+      { q: 'هل يجب تغيير برنامج التدبير الحالي؟', a: 'ليس بالضرورة. يمكن أن تعمل متابعة الطلبات إلى جانبه وتُربط به عند الإمكان.' },
+      { q: 'هل يمكن تتبع عدة مشاريع؟', a: 'نعم. يُربط كل طلب بمشروع وبمسؤول تجاري.' },
+    ],
+  },
 ];
